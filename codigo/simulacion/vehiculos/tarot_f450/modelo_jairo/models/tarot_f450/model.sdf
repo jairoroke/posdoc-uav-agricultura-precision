@@ -1,0 +1,598 @@
+<?xml version="1.0"?>
+<!-- Tarot F450 (marco DJI F450) con Cube Orange sobre carrier ADS-B, Jetson Orin Nano, GPS Here3 y camara MAPIR Survey3.
+     Generado a partir del ensamble de Fusion. Marco base_link: centro de la cara inferior de la placa inferior;
+     X hacia adelante, Y a la izquierda, Z hacia arriba (convencion ROS/Gazebo). Unidades SI.
+     Motores en orden Quad X (igual que PX4/ArduPilot): 0 del. der. (ccw), 1 tras. izq. (ccw), 2 del. izq. (cw), 3 tras. der. (cw). -->
+<sdf version="1.9">
+  <model name="tarot_f450">
+    <link name="base_link">
+      <inertial>
+        <pose>0.00432486 -0.000601778 0.0227666 0 0 0</pose>
+        <mass>2.348</mass>
+        <inertia>
+          <ixx>0.0180045</ixx>
+          <ixy>-0.000134537</ixy>
+          <ixz>0.000711067</ixz>
+          <iyy>0.0197663</iyy>
+          <iyz>0.000112337</iyz>
+          <izz>0.0264373</izz>
+        </inertia>
+      </inertial>
+      <visual name="placas">
+        <geometry><mesh><uri>model://tarot_f450/meshes/placas.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.072 0.072 0.072 1</ambient>
+          <diffuse>0.12 0.12 0.12 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="brazos_rojos">
+        <geometry><mesh><uri>model://tarot_f450/meshes/brazos_rojos.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.372 0.072 0.072 1</ambient>
+          <diffuse>0.62 0.12 0.12 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="brazos_blancos">
+        <geometry><mesh><uri>model://tarot_f450/meshes/brazos_blancos.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.552 0.552 0.552 1</ambient>
+          <diffuse>0.92 0.92 0.92 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="motores">
+        <geometry><mesh><uri>model://tarot_f450/meshes/motores.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.198 0.198 0.21 1</ambient>
+          <diffuse>0.33 0.33 0.35 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="escs">
+        <geometry><mesh><uri>model://tarot_f450/meshes/escs.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.042 0.042 0.042 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="cube_orange">
+        <geometry><mesh><uri>model://tarot_f450/meshes/cube_orange.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.5412 0.2046 0 1</ambient>
+          <diffuse>0.902 0.341 0 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="carrier_y_base_cube">
+        <geometry><mesh><uri>model://tarot_f450/meshes/carrier_y_base_cube.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.042 0.042 0.042 1</ambient>
+          <diffuse>0.07 0.07 0.07 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="jetson_orin_nano">
+        <geometry><mesh><uri>model://tarot_f450/meshes/jetson_orin_nano.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.33 0.342 0.36 1</ambient>
+          <diffuse>0.55 0.57 0.6 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="caja_acrilico">
+        <geometry><mesh><uri>model://tarot_f450/meshes/caja_acrilico.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.51 0.54 0.57 1</ambient>
+          <diffuse>0.85 0.9 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+        <transparency>0.65</transparency>
+      </visual>
+      <visual name="separadores">
+        <geometry><mesh><uri>model://tarot_f450/meshes/separadores.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.48 0.39 0.18 1</ambient>
+          <diffuse>0.8 0.65 0.3 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="antenas">
+        <geometry><mesh><uri>model://tarot_f450/meshes/antenas.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="bateria">
+        <geometry><mesh><uri>model://tarot_f450/meshes/bateria.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.12 0.27 0.15 1</ambient>
+          <diffuse>0.2 0.45 0.25 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="survey3">
+        <geometry><mesh><uri>model://tarot_f450/meshes/survey3.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.036 0.036 0.036 1</ambient>
+          <diffuse>0.06 0.06 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="case_survey3">
+        <geometry><mesh><uri>model://tarot_f450/meshes/case_survey3.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.54 0.54 0.528 1</ambient>
+          <diffuse>0.9 0.9 0.88 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="base_camara">
+        <geometry><mesh><uri>model://tarot_f450/meshes/base_camara.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.45 0.492 0.21 1</ambient>
+          <diffuse>0.75 0.82 0.35 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="receptor_y_modulo_potencia">
+        <geometry><mesh><uri>model://tarot_f450/meshes/receptor_y_modulo_potencia.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.06 0.06 0.06 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="mastil_gps">
+        <geometry><mesh><uri>model://tarot_f450/meshes/mastil_gps.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.048 0.048 0.048 1</ambient>
+          <diffuse>0.08 0.08 0.08 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="here3">
+        <geometry><mesh><uri>model://tarot_f450/meshes/here3.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.036 0.036 0.036 1</ambient>
+          <diffuse>0.06 0.06 0.06 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="here3_leds">
+        <geometry><mesh><uri>model://tarot_f450/meshes/here3_leds.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.57 0.57 0.57 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <visual name="patas">
+        <geometry><mesh><uri>model://tarot_f450/meshes/patas.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.372 0.468 0.192 1</ambient>
+          <diffuse>0.62 0.78 0.32 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+      <collision name="cuerpo_placas">
+        <pose>0 0.0013 0.0205 0 0 0</pose>
+        <geometry><box><size>0.182 0.118 0.041</size></box></geometry>
+      </collision>
+      <collision name="caja_jetson">
+        <pose>0.0055 0 0.0986 0 0 0</pose>
+        <geometry><box><size>0.095 0.112 0.046</size></box></geometry>
+      </collision>
+      <collision name="bateria">
+        <pose>-0.00845 0 -0.02144 0 0 0</pose>
+        <geometry><box><size>0.1269 0.034 0.04288</size></box></geometry>
+      </collision>
+      <collision name="camara">
+        <pose>0.0968 0 -0.025 0 0 0</pose>
+        <geometry><box><size>0.078 0.0771 0.05</size></box></geometry>
+      </collision>
+      <collision name="brazo_0">
+        <pose>0.10748 -0.10748 0.033 0 0 -0.785398</pose>
+        <geometry><box><size>0.185 0.03 0.014</size></box></geometry>
+      </collision>
+      <collision name="brazo_1">
+        <pose>0.10748 0.10748 0.033 0 0 0.785398</pose>
+        <geometry><box><size>0.185 0.03 0.014</size></box></geometry>
+      </collision>
+      <collision name="brazo_2">
+        <pose>-0.10748 0.10748 0.033 0 0 2.35619</pose>
+        <geometry><box><size>0.185 0.03 0.014</size></box></geometry>
+      </collision>
+      <collision name="brazo_3">
+        <pose>-0.10748 -0.10748 0.033 0 0 -2.35619</pose>
+        <geometry><box><size>0.185 0.03 0.014</size></box></geometry>
+      </collision>
+      <collision name="punta_pata_0">
+        <pose>0.133497 -0.133378 -0.126249 0 0 0</pose>
+        <geometry><sphere><radius>0.005</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <collision name="punta_pata_1">
+        <pose>0.133378 0.133497 -0.126249 0 0 0</pose>
+        <geometry><sphere><radius>0.005</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <collision name="punta_pata_2">
+        <pose>-0.133497 0.133378 -0.126249 0 0 0</pose>
+        <geometry><sphere><radius>0.005</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <collision name="punta_pata_3">
+        <pose>-0.133378 -0.133497 -0.126249 0 0 0</pose>
+        <geometry><sphere><radius>0.005</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.001</min_depth><max_vel>0</max_vel></ode></contact>
+        </surface>
+      </collision>
+      <!-- IMU y barometro en la Cube Orange (centro de la Cube); ruido tomado del modelo x500 de PX4 -->
+      <sensor name="imu" type="imu">
+        <pose>4.71869e-06 -3.28054e-06 0.0604297 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>250</update_rate>
+        <topic>tarot_f450/imu</topic>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.0008726646</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00637</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0</mean>
+                <stddev>0.00686</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name="barometro" type="air_pressure">
+        <pose>4.71869e-06 -3.28054e-06 0.0604297 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <topic>tarot_f450/air_pressure</topic>
+        <air_pressure>
+          <pressure>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3</stddev>
+            </noise>
+          </pressure>
+        </air_pressure>
+      </sensor>
+      <!-- Brujula y GPS en el Here3 (el Here3 trae su propia brujula) -->
+      <sensor name="brujula_here3" type="magnetometer">
+        <pose>-0.048 -0.038 0.15838 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <topic>tarot_f450/magnetometer</topic>
+        <magnetometer>
+          <x>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3e-7</stddev>
+            </noise>
+          </x>
+          <y>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3e-7</stddev>
+            </noise>
+          </y>
+          <z>
+            <noise type="gaussian">
+              <mean>0</mean>
+              <stddev>3e-7</stddev>
+            </noise>
+          </z>
+        </magnetometer>
+      </sensor>
+      <sensor name="gps_here3" type="navsat">
+        <pose>-0.048 -0.038 0.16618 0 0 0</pose>
+        <gz_frame_id>base_link</gz_frame_id>
+        <always_on>1</always_on>
+        <update_rate>8</update_rate>
+        <topic>tarot_f450/navsat</topic>
+      </sensor>
+      <!-- Camara MAPIR Survey3 mirando hacia abajo (como esta en el modelo). Campo de vision de la Survey3N (41 grados);
+           si montas la Survey3W cambia horizontal_fov a 1.5184 (87 grados). Imagen reducida (4000x3000 real) para no cargar la simulacion. -->
+      <sensor name="survey3" type="camera">
+        <pose>0.0958 0.0151 -0.0505 0 1.5708 0</pose>
+        <always_on>1</always_on>
+        <update_rate>5</update_rate>
+        <topic>tarot_f450/survey3/image</topic>
+        <camera>
+          <camera_info_topic>tarot_f450/survey3/camera_info</camera_info_topic>
+          <horizontal_fov>0.715585</horizontal_fov>
+          <image>
+            <width>1000</width>
+            <height>750</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>300</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <link name="rotor_0">
+      <pose>0.158908 -0.158908 0.0808904 0 0 0</pose>
+      <inertial>
+        <pose>2.51211e-09 -7.10167e-09 0 0 0 0</pose>
+        <mass>0.013</mass>
+        <inertia>
+          <ixx>2.50136e-05</ixx>
+          <ixy>-3.05026e-05</ixy>
+          <ixz>1.07265e-13</ixz>
+          <iyy>3.83119e-05</iyy>
+          <iyz>4.0962e-14</iyz>
+          <izz>6.31508e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="helice_0">
+        <geometry><mesh><uri>model://tarot_f450/meshes/rotor_0.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose>-0.158908 0.158908 0.0808904 0 0 0</pose>
+      <inertial>
+        <pose>-2.51212e-09 7.10165e-09 0 0 0 0</pose>
+        <mass>0.013</mass>
+        <inertia>
+          <ixx>2.50136e-05</ixx>
+          <ixy>-3.05026e-05</ixy>
+          <ixz>-1.07266e-13</ixz>
+          <iyy>3.83119e-05</iyy>
+          <iyz>-4.09676e-14</iyz>
+          <izz>6.31508e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="helice_1">
+        <geometry><mesh><uri>model://tarot_f450/meshes/rotor_1.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose>0.158908 0.158908 0.0808899 0 0 0</pose>
+      <inertial>
+        <pose>-3.92947e-09 -4.17814e-09 0 0 0 0</pose>
+        <mass>0.013</mass>
+        <inertia>
+          <ixx>2.48726e-05</ixx>
+          <ixy>3.03382e-05</ixy>
+          <ixz>-6.06483e-14</ixz>
+          <iyy>3.8113e-05</iyy>
+          <iyz>-5.98234e-14</iyz>
+          <izz>6.28119e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="helice_2">
+        <geometry><mesh><uri>model://tarot_f450/meshes/rotor_2.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose>-0.158908 -0.158908 0.0808899 0 0 0</pose>
+      <inertial>
+        <pose>3.92945e-09 4.17815e-09 0 0 0 0</pose>
+        <mass>0.013</mass>
+        <inertia>
+          <ixx>2.48726e-05</ixx>
+          <ixy>3.03382e-05</ixy>
+          <ixz>6.06421e-14</ixz>
+          <iyy>3.8113e-05</iyy>
+          <iyz>5.98245e-14</iyz>
+          <izz>6.28119e-05</izz>
+        </inertia>
+      </inertial>
+      <visual name="helice_3">
+        <geometry><mesh><uri>model://tarot_f450/meshes/rotor_3.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.03 0.03 0.03 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1e+16</lower>
+          <upper>1e+16</upper>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <!-- Modelo de motor: empuje = motorConstant * w^2 (w en rad/s). motorConstant sale de la prueba de T-Motor AIR2216II KV920 + helice T1045;
+         momentConstant, constantes de tiempo y coeficientes de arrastre son los del modelo x500 de PX4 (mismo tipo de motor 2216 KV920 y helice 1045). -->
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>tarot_f450</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>1.1605e-05</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>tarot_f450</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>1.1605e-05</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>tarot_f450</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>1.1605e-05</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>tarot_f450</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.0125</timeConstantUp>
+      <timeConstantDown>0.025</timeConstantDown>
+      <maxRotVelocity>1000</maxRotVelocity>
+      <motorConstant>1.1605e-05</motorConstant>
+      <momentConstant>0.016</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>8.06428e-05</rotorDragCoefficient>
+      <rollingMomentCoefficient>1e-06</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>
