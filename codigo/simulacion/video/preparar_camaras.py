@@ -61,7 +61,7 @@ def main():
     if not os.path.exists(modelo + ".orig"):
         shutil.copy(modelo, modelo + ".orig")
     m = open(modelo + ".orig").read()
-    cam = CAM.format(n="persecucion", hz=a.hz, pose="-3.2 -2.2 1.8 0 0.42 0.6", fov=1.2,
+    cam = CAM.format(n="persecucion", hz=a.hz, pose="-1.7 -1.2 1.0 0 0.40 0.6", fov=1.0,
                      path=os.path.join(sal, "persecucion"))
     i = m.index("</link>")          # primer link = base_link
     open(modelo, "w").write(m[:i] + cam + m[i:])

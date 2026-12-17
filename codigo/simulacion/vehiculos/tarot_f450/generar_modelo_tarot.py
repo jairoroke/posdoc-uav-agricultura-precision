@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
-"""Crea el modelo de Gazebo "tarot_f450" a partir del x500 que trae PX4.
+"""Instala en PX4 el modelo de Gazebo "tarot_f450" con las mallas del ensamble de Fusion de Jairo.
 
-Toma Tools/simulation/gz/models/x500_base/model.sdf y x500/model.sdf, y:
-  * pone los rotores a 0.159 m por eje (marco Tarot F450, 450 mm entre ejes
-    de motores opuestos) en lugar de 0.174 m del x500;
-  * cambia la malla del cuerpo por piezas simples (placa central, 4 brazos,
-    tren de aterrizaje y la cámara Survey3 con su soporte);
-  * fija la masa en 1.60 kg (marco, Cube Orange, batería 4S y cámara) e
-    inercia de una placa con esa masa;
-  * conserva sensores (IMU, barómetro, NavSat) y los 4 plugins de motor.
-Escribe <px4>/Tools/simulation/gz/models/tarot_f450/{model.sdf,model.config}.
+Fuente: modelo_jairo/models/tarot_f450 (model.sdf y meshes/*.stl exportados del diseño
+Tarot_450_Green: brazos rojos y blancos, patas de 163 mm, caja de acrílico con la Jetson,
+Cube Orange, GPS Here3 en mástil, antenas y cámara Survey3 en su base).
+
+PX4 v1.15 espera los nombres de sensores y plugins del x500, así que el script:
+  * toma x500_base/model.sdf y x500/model.sdf de PX4 como plantilla (sensores y plugins
+    con los nombres que lee gz_bridge);
+  * cambia el inercial, las visuales y las colisiones de base_link por las del modelo de Jairo;
+  * pone los rotores en las posiciones del modelo de Jairo (0.159 m, 0.081 m de altura)
+    con sus hélices;
+  * usa la constante de motor del modelo de Jairo (T-Motor 2216 KV920 + hélice 1045).
+Escribe <px4>/Tools/simulation/gz/models/tarot_f450/{model.sdf,model.config,meshes/}.
 """
 import argparse
 import os
 import re
+import shutil
 
-BRAZO = 0.159          # m, posición x e y de cada rotor
-MASA = 1.60            # kg
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FUENTE = os.path.join(AQUI, "modelo_jairo", "models", "tarot_f450")
+
+
+def bloque(sdf, etiqueta, nombre):
+    i = sdf.index(f'<{etiqueta} name="{nombre}">')
+    j = sdf.index(f"</{etiqueta}>", i) + len(f"</{etiqueta}>")
+    return sdf[i:j]
 
 
 def main():
@@ -26,54 +36,53 @@ def main():
     mdir = os.path.join(a.px4, "Tools/simulation/gz/models")
     base = open(os.path.join(mdir, "x500_base/model.sdf")).read()
     top = open(os.path.join(mdir, "x500/model.sdf")).read()
+    jairo = open(os.path.join(FUENTE, "model.sdf")).read()
 
-    # cuerpo de base_link: quitar visuales y colisiones originales y poner piezas simples
+    # base_link del modelo de Jairo: inercial, visuales y colisiones (sin sus sensores)
+    jl = bloque(jairo, "link", "base_link")
+    inercial = re.search(r"<inertial>.*?</inertial>", jl, re.S).group(0)
+    piezas = "".join(re.findall(r"<visual name=.*?</visual>|<collision name=.*?</collision>", jl, re.S))
+
     ini = base.index('<link name="base_link">')
     fin = base.index("</link>", ini)
     link = base[ini:fin]
     sensores = link[link.index("<sensor"):]
-    ixx = MASA * (0.30 ** 2 + 0.08 ** 2) / 12
-    izz = MASA * (0.30 ** 2 + 0.30 ** 2) / 12
-
-    def vis(nombre, pose, geom, rgb):
-        return (f'<visual name="{nombre}"><pose>{pose}</pose><geometry>{geom}</geometry>'
-                f'<material><ambient>{rgb} 1</ambient><diffuse>{rgb} 1</diffuse></material></visual>')
-
-    piezas = [vis("placa_central", "0 0 0.02 0 0 0", "<box><size>0.14 0.14 0.04</size></box>", "0.1 0.1 0.1"),
-              vis("cube_orange", "0 0 0.055 0 0 0", "<box><size>0.094 0.044 0.03</size></box>", "0.9 0.45 0.1"),
-              vis("bateria_4s", "0 0 -0.02 0 0 0", "<box><size>0.14 0.045 0.035</size></box>", "0.2 0.2 0.6"),
-              vis("survey3", "0.03 0 -0.075 0 0 0", "<box><size>0.059 0.041 0.036</size></box>", "0.05 0.05 0.05"),
-              vis("soporte_camara", "0.03 0 -0.045 0 0 0", "<box><size>0.08 0.06 0.01</size></box>", "0.6 0.6 0.6")]
-    L = (2 * BRAZO ** 2) ** 0.5
-    for i, yaw in enumerate([0.785398, 2.356194, -2.356194, -0.785398]):
-        cx, cy = 0.5 * L * 0.5 ** 0.5 * (1 if i in (0, 3) else -1), 0.5 * L * 0.5 ** 0.5 * (1 if i in (0, 1) else -1)
-        piezas.append(vis(f"brazo_{i}", f"{cx:.4f} {cy:.4f} 0.03 0 0 {yaw}",
-                          f"<box><size>{L:.3f} 0.022 0.022</size></box>", "0.85 0.85 0.85"))
-    for s in (1, -1):
-        piezas.append(vis(f"patin_{'izq' if s > 0 else 'der'}", f"0 {0.09*s} -0.17 0 0 0",
-                          "<box><size>0.22 0.012 0.012</size></box>", "0.1 0.1 0.1"))
-        piezas.append(vis(f"pata_{'izq' if s > 0 else 'der'}", f"0 {0.07*s} -0.08 {0.25*s} 0 0",
-                          "<box><size>0.012 0.012 0.18</size></box>", "0.1 0.1 0.1"))
-    colision = ('<collision name="colision_cuerpo"><pose>0 0 -0.07 0 0 0</pose>'
-                '<geometry><box><size>0.30 0.30 0.20</size></box></geometry></collision>')
-    nuevo_link = ('<link name="base_link"><inertial><mass>%.2f</mass><inertia><ixx>%.5f</ixx><ixy>0</ixy>'
-                  '<ixz>0</ixz><iyy>%.5f</iyy><iyz>0</iyz><izz>%.5f</izz></inertia></inertial>'
-                  '<gravity>true</gravity><velocity_decay/>' % (MASA, ixx, ixx, izz)
-                  + "".join(piezas) + colision + sensores)
-    sdf = base[:ini] + nuevo_link + base[fin:]
+    nuevo = ('<link name="base_link">' + inercial + "<gravity>true</gravity><velocity_decay/>"
+             + piezas + sensores)
+    sdf = base[:ini] + nuevo + base[fin:]
     sdf = sdf.replace("<model name='x500_base'>", "<model name='tarot_f450'>")
-    sdf = sdf.replace("<pose>0 0 .24 0 0 0</pose>", "<pose>0 0 .19 0 0 0</pose>", 1)
-    # rotores: 0.174 -> 0.159 (poses de links y joints)
-    sdf = re.sub(r"(-?)0\.174 (-?)0\.174", lambda m: f"{m.group(1)}{BRAZO} {m.group(2)}{BRAZO}", sdf)
+    sdf = sdf.replace("<pose>0 0 .24 0 0 0</pose>", "<pose>0 0 .135 0 0 0</pose>", 1)
+
+    # rotores: pose, inercial y hélice del modelo de Jairo
+    for i in range(4):
+        jr = bloque(jairo, "link", f"rotor_{i}")
+        pose = re.search(r"<pose>(.*?)</pose>", jr).group(1)
+        ri = re.search(r"<inertial>.*?</inertial>", jr, re.S).group(0)
+        ini = sdf.index(f'<link name="rotor_{i}">')
+        fin = sdf.index("</link>", ini)
+        viejo = sdf[ini:fin]
+        nuevo = re.sub(r"<pose>.*?</pose>", f"<pose>{pose}</pose>", viejo, count=1)
+        nuevo = re.sub(r"<inertial>.*?</inertial>", ri, nuevo, count=1, flags=re.S)
+        nuevo = re.sub(r"<visual name=.*?</visual>", "", nuevo, flags=re.S)   # hélice y campana del x500
+        nuevo += (f'<visual name="rotor_{i}_visual"><geometry><mesh><uri>model://tarot_f450/meshes/rotor_{i}.stl'
+                  '</uri></mesh></geometry><material><ambient>0.03 0.03 0.03 1</ambient>'
+                  '<diffuse>0.05 0.05 0.05 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>')
+        nuevo = re.sub(r"<collision name=.*?</collision>", "", nuevo, flags=re.S)
+        sdf = sdf.replace(viejo, nuevo)
+
     plugins = top[top.index("<plugin"):top.rindex("</model>")]
+    plugins = re.sub(r"<motorConstant>[^<]*</motorConstant>", "<motorConstant>1.1605e-05</motorConstant>", plugins)
     sdf = sdf[:sdf.rindex("</model>")] + plugins + "</model>\n</sdf>\n"
+
     out = os.path.join(mdir, "tarot_f450")
-    os.makedirs(out, exist_ok=True)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    shutil.copytree(os.path.join(FUENTE, "meshes"), os.path.join(out, "meshes"))
     open(os.path.join(out, "model.sdf"), "w").write(sdf)
     open(os.path.join(out, "model.config"), "w").write(
         '<?xml version="1.0"?>\n<model><name>tarot_f450</name><version>1.0</version>'
-        '<sdf version="1.9">model.sdf</sdf><description>Tarot F450 con Pixhawk Cube Orange y '
-        'cámara MAPIR Survey3 (derivado del x500 de PX4, reconstrucción)</description></model>\n')
+        '<sdf version="1.9">model.sdf</sdf><description>Tarot F450 de Jairo (mallas del ensamble de Fusion '
+        'Tarot_450_Green) con sensores y motores en el formato de PX4</description></model>\n')
     print("modelo escrito en", out)
 
 

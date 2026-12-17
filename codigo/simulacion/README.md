@@ -13,7 +13,7 @@
 |---|---|
 | `instalacion/` | `00_ubuntu24_ros2_gazebo.sh` (ROS 2 Jazzy, ros_gz, MAVROS por apt), `01_px4.sh` (PX4 v1.15.4 y Gazebo Harmonic), `02_mundo_vehiculo_ws.sh` (mundos, Tarot F450, compilación y pruebas). `alternativa_conda_robostack.sh` es la ruta sin apt que se usó para probarla. |
 | `mundos/generar_mundo_parcela.py` | Parcela de maíz: 50 surcos, 2293 plantas (0.80 m entre surcos, 0.50 m entre plantas), etapa `cogollo` o `mazorca` (2739 mazorcas). Tres plantas altas de 1.20, 1.50 y 1.35 m con colisión, usadas como obstáculos. Origen geográfico en San Antonio Sabanillas, Cardonal, Hgo. Escribe el SDF en PX4 y `obstaculos_<mundo>.json`. |
-| `vehiculos/tarot_f450/` | Modelo de Gazebo derivado del x500 de PX4 (rotores a 0.159 m por eje, 1.60 kg, Cube Orange, batería 4S y Survey3 como piezas simples) y el airframe `4450_gz_tarot_f450`. `instalar_tarot_px4.sh` lo agrega a PX4. |
+| `vehiculos/tarot_f450/` | `modelo_jairo/` es el modelo de Gazebo del Tarot F450 exportado del ensamble de Fusion (Tarot_450_Green): mallas STL de brazos rojos y blancos, patas de 163 mm, caja de acrílico con la Jetson Orin Nano, Cube Orange, GPS Here3 en mástil, antenas y cámara Survey3; 2.348 kg. `generar_modelo_tarot.py` lo pasa al formato de PX4 (sensores y plugins con los nombres del x500) y `instalar_tarot_px4.sh` lo agrega a PX4 junto con el airframe `4450_gz_tarot_f450`. |
 | `ros2_ws/src/mision_levantamiento/` | Paquete ROS 2 (ament_python): planificador en serpentín, controladores PID y NFTSMC, filtro CBF de dos capas, nodo OFFBOARD por MAVROS, puente del reloj de Gazebo y 13 pruebas pytest. |
 | `ejecutar_simulacion.sh` | Arranca Gazebo, PX4 SITL, MAVROS y la misión; guarda trayectoria, resumen y figura. |
 | `video/` | `grabar_video.sh` graba una misión con dos cámaras de Gazebo (una sigue al dron y otra ve toda la parcela) y arma el MP4 con `armar_video.py`. Sin pantalla usa Xvfb y render por software. |
@@ -86,7 +86,7 @@ MODO=cbf CONTROLADOR=pid bash video/grabar_video.sh            # → video/simul
 MODO=levantamiento CONTROLADOR=pid bash video/grabar_video.sh
 ```
 
-El script agrega las cámaras a una copia del mundo (`<mundo>_video.sdf`) y una cámara de persecución al modelo del Tarot. El modelo original se restaura al terminar. Los videos ya grabados están en [`medios/simulacion/`](../../medios/simulacion/).
+El script agrega las cámaras a una copia del mundo (`<mundo>_video.sdf`) y una cámara de persecución al modelo del Tarot. El modelo original se restaura al terminar. Los videos ya grabados están en [`medios/simulacion/`](../../medios/simulacion/) y usan el modelo `modelo_jairo` (Tarot F450 de Fusion). Con ese modelo: levantamiento a 10 m con PID en 87.9 s, error xy RMS 0.48 m y máximo 1.27 m; CBF a 1 m con PID en 135.9 s, error xy RMS 0.53 m y distancia mínima a planta alta 1.01 m. La tabla de arriba es de las corridas previas con el modelo derivado del x500.
 
 ## Probado con
 

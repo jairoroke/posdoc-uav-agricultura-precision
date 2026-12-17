@@ -52,7 +52,7 @@ param set-default SIM_GZ_EC_MAX2 1000
 param set-default SIM_GZ_EC_MAX3 1000
 param set-default SIM_GZ_EC_MAX4 1000
 
-param set-default MPC_THR_HOVER 0.50
+param set-default MPC_THR_HOVER 0.70
 # Velocidad horizontal máxima acorde a la misión (2 m/s de crucero)
 param set-default MPC_XY_VEL_MAX 5.0
 # Sin RC en simulación: no activar failsafe por falta de radio en OFFBOARD
