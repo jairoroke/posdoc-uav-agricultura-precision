@@ -33,7 +33,7 @@ El nodo `mision_levantamiento` despega el Tarot F450, recorre el serpentín a 10
 
 Las capturas de Gazebo y las gráficas de estas corridas están en [`capturas/A1_simulacion_gazebo/`](../capturas/A1_simulacion_gazebo/).
 
-> El paquete de simulación (scripts `instalacion/`, `mundos/`, `vehiculos/` y el paquete ROS 2 `mision_levantamiento`) no está en este repositorio. Lo agregaré en `codigo/simulacion/` cuando lo suba.
+> El paquete original de A1 (`sim_autonomia_actualizado.zip`) no está en este repositorio. En [`codigo/simulacion/`](../codigo/simulacion/) hay una **reconstrucción** probada (ROS 2 Jazzy, Gazebo Harmonic, PX4 v1.15.4 y MAVROS) con los mismos componentes: mundo de la parcela, Tarot F450, misión en serpentín, PID, NFTSMC y filtro CBF de dos capas. Su script es `ejecutar_simulacion.sh` (en lugar de `ejecutar_simulacion_nube.sh`) y sus resultados no son los de la corrida 7. Las instrucciones están en su [README](../codigo/simulacion/README.md).
 
 ## 2. Herramientas de datos: `plagas-uav-tools` (A1, A3, A5, A7, A8, A9 y A10)
 

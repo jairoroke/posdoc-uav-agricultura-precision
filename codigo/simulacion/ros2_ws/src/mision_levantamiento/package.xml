@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mision_levantamiento</name>
+  <version>0.2.0</version>
+  <description>Misión de levantamiento en serpentín con filtro CBF de dos capas (PX4 SITL + MAVROS + Gazebo)</description>
+  <maintainer email="jairoroke@users.noreply.github.com">Jairo Olguín Roque</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>mavros</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

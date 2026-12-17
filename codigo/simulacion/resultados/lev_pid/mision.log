@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-17-06-13-14-388086-vm-27039
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros_env/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+[INFO] [reloj_gz-1]: process started with pid [27042]
+[INFO] [mision-2]: process started with pid [27044]
+[reloj_gz-1] [INFO] [1797487994.829061618] [reloj_gz]: reenviando /clock de Gazebo a ROS 2
+[mision-2] [INFO] [1797487994.875642334] [mision_levantamiento]: modo=levantamiento controlador=pid altura=10.0 m v=2.0 m/s cbf=sí
+[mision-2] [INFO] [1797488008.179845842] [mision_levantamiento]: ruta: 8 puntos, 110.2 m
+[mision-2] [INFO] [1797488008.180959650] [mision_levantamiento]: fase: despegue (9.7 m a 1.0 m/s)
+[mision-2] [INFO] [1797488030.058553517] [mision_levantamiento]: fase: traslado (10.6 m a 2.0 m/s)
+[mision-2] [INFO] [1797488038.441357837] [mision_levantamiento]: fase: serpentin (110.2 m a 2.0 m/s)
+[mision-2] [INFO] [1797488161.472793842] [mision_levantamiento]: fase: regreso (10.5 m a 2.0 m/s)
+[mision-2] [INFO] [1797488170.244332293] [mision_levantamiento]: fase: descenso (8.5 m a 1.5 m/s)
+[mision-2] [INFO] [1797488184.965654352] [mision_levantamiento]: misión terminada: {"modo": "levantamiento", "controlador": "pid", "cbf": true, "altura_m": 10.0, "velocidad_ms": 2.0, "traslape": 0.6, "mundo": "parcela_maiz_mazorca", "puntos_ruta": 8, "longitud_ruta_m": 110.22, "duracion_s": 86.0, "error_xy_rms_m": 0.521, "error_xy_max_m": 1.362, "error_z_rms_m": 0.313, "muestras_cbf_activo": 6, "distancia_min_obstaculo_m": 12.43}
+[INFO] [mision-2]: process has finished cleanly [pid 27044]

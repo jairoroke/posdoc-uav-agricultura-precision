@@ -1,0 +1,19 @@
+{
+  "completa": true,
+  "fase_final": "aterrizaje",
+  "modo": "cbf",
+  "controlador": "pid",
+  "cbf": true,
+  "altura_m": 1.0,
+  "velocidad_ms": 1.0,
+  "traslape": 0.6,
+  "mundo": "parcela_maiz_mazorca",
+  "puntos_ruta": 6,
+  "longitud_ruta_m": 88.3,
+  "duracion_s": 143.0,
+  "error_xy_rms_m": 0.505,
+  "error_xy_max_m": 1.744,
+  "error_z_rms_m": 0.224,
+  "muestras_cbf_activo": 196,
+  "distancia_min_obstaculo_m": 0.983
+}

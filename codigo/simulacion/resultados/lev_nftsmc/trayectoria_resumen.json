@@ -1,0 +1,17 @@
+{
+  "modo": "levantamiento",
+  "controlador": "nftsmc",
+  "cbf": true,
+  "altura_m": 10.0,
+  "velocidad_ms": 2.0,
+  "traslape": 0.6,
+  "mundo": "parcela_maiz_mazorca",
+  "puntos_ruta": 8,
+  "longitud_ruta_m": 110.22,
+  "duracion_s": 122.7,
+  "error_xy_rms_m": 0.483,
+  "error_xy_max_m": 1.242,
+  "error_z_rms_m": 0.354,
+  "muestras_cbf_activo": 9,
+  "distancia_min_obstaculo_m": 13.16
+}
