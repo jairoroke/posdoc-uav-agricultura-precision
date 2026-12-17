@@ -16,6 +16,7 @@
 | `vehiculos/tarot_f450/` | Modelo de Gazebo derivado del x500 de PX4 (rotores a 0.159 m por eje, 1.60 kg, Cube Orange, batería 4S y Survey3 como piezas simples) y el airframe `4450_gz_tarot_f450`. `instalar_tarot_px4.sh` lo agrega a PX4. |
 | `ros2_ws/src/mision_levantamiento/` | Paquete ROS 2 (ament_python): planificador en serpentín, controladores PID y NFTSMC, filtro CBF de dos capas, nodo OFFBOARD por MAVROS, puente del reloj de Gazebo y 13 pruebas pytest. |
 | `ejecutar_simulacion.sh` | Arranca Gazebo, PX4 SITL, MAVROS y la misión; guarda trayectoria, resumen y figura. |
+| `video/` | `grabar_video.sh` graba una misión con dos cámaras de Gazebo (una sigue al dron y otra ve toda la parcela) y arma el MP4 con `armar_video.py`. Sin pantalla usa Xvfb y render por software. |
 | `scripts/graficar_corrida.py` | Figura de planta, altura y error de una corrida. |
 | `resultados/` | Tres corridas de prueba (CSV, resumen JSON, figura y registro de la misión). |
 
@@ -77,6 +78,15 @@ subir el margen de 0.6 a 0.8 m; a esa altura la capa 1 no actúa, así que no
 cambian. El serpentín duró lo mismo con ambos controladores (55 s); la corrida
 con NFTSMC es más larga porque el descenso final tardó 47 s: con estas ganancias
 el NFTSMC se acerca lento al último punto (la fase termina a menos de 0.5 m).
+
+## Video
+
+```bash
+MODO=cbf CONTROLADOR=pid bash video/grabar_video.sh            # → video/simulacion_cbf_pid.mp4
+MODO=levantamiento CONTROLADOR=pid bash video/grabar_video.sh
+```
+
+El script agrega las cámaras a una copia del mundo (`<mundo>_video.sdf`) y una cámara de persecución al modelo del Tarot. El modelo original se restaura al terminar. Los videos ya grabados están en [`medios/simulacion/`](../../medios/simulacion/).
 
 ## Probado con
 

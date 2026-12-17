@@ -32,7 +32,7 @@ WS_DIR="${WS_DIR:-$AQUI/ros2_ws}"
 SALIDA="${SALIDA:-$AQUI/resultados/$(date +%Y%m%d_%H%M%S)_${MODO}_${CONTROLADOR}}"
 TIEMPO_MAX="${TIEMPO_MAX:-600}"
 mkdir -p "$SALIDA"
-PARCELA="$AQUI/mundos/obstaculos_${MUNDO}.json"
+PARCELA="${PARCELA:-$AQUI/mundos/obstaculos_${MUNDO}.json}"
 [ -f "$PARCELA" ] || { echo "Falta $PARCELA: corre mundos/generar_mundo_parcela.py"; exit 1; }
 set +u; [ -f "$WS_DIR/install/setup.bash" ] && source "$WS_DIR/install/setup.bash"; set -u
 

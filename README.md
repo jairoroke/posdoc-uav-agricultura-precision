@@ -31,6 +31,20 @@ Videos en MP4 (24 s cada uno): [misión con filtro CBF](medios/simulacion/video_
 
 Los videos son animaciones de la trayectoria que registró la simulación ROS 2 + PX4 SITL + Gazebo (`codigo/simulacion/resultados/*/trayectoria.csv`), reproducida en tiempo acelerado; no son grabaciones de la ventana de Gazebo.
 
+### Grabación en Gazebo
+
+Simulación renderizada en Gazebo: PX4 SITL controla el Tarot F450 y la misión llega por ROS 2 y MAVROS. A la izquierda se ve la cámara que sigue al dron y a la derecha la cámara general de la parcela, a 3 veces la velocidad real. Aquí se pasa junto a la primera planta alta con el filtro CBF.
+
+![Gazebo: el dron rodea una planta alta con el filtro CBF](medios/simulacion/gazebo_cbf_pid.gif)
+
+Videos en MP4: [filtro CBF a 1 m (49 s)](medios/simulacion/gazebo_cbf_pid.mp4) · [levantamiento en serpentín a 10 m (45 s)](medios/simulacion/gazebo_levantamiento_pid.mp4)
+
+| Rodeo de una planta alta (1 m) | Levantamiento a 10 m | Vista general de la parcela |
+|---|---|---|
+| ![Rodeo de planta alta](medios/simulacion/gazebo_cbf_rodeo_planta_alta.png) | ![Levantamiento a 10 m](medios/simulacion/gazebo_levantamiento_10m.png) | ![Vista general](medios/simulacion/gazebo_parcela_vista_general.png) |
+
+Estas grabaciones son de corridas nuevas con el mismo paquete. Con PID, el levantamiento tuvo un error xy RMS de 0.53 m y en la prueba de CBF la distancia mínima a una planta alta fue de 0.96 m. Se graban con `codigo/simulacion/video/grabar_video.sh`.
+
 ### Entorno de simulación en Gazebo (A1)
 
 | Tarot F450 en Gazebo con autopiloto | Parcela de maíz con mazorcas |
