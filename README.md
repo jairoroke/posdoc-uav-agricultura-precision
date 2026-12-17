@@ -17,6 +17,58 @@ Posdoctorante: Dr. Jairo Olguín Roque. Asesor: Dr. Carlos Couder Castañeda.
 | `resultados/base_piloto_v0.1/` | Manifiestos, metadatos, calidad y curación del vuelo piloto |
 | `resultados/linea_base_ka-v0.1/` | Registros, métricas y guiones de la línea base con KaraAgro |
 | `capturas/` | Capturas de Gazebo (A1), figuras de las actividades y fotos del dron instrumentado |
+| `medios/` | Figuras de resultados y simulación, y videos de la simulación (se generan con `scripts/generar_medios.py`) |
+
+## Galería de resultados y simulación
+
+### Video de la simulación
+
+Misión con filtro CBF (pasadas a 1 m que cruzan las tres plantas altas, controlador PID). El dron rodea cada planta y mantiene el margen de seguridad.
+
+![Animación de la simulación con filtro CBF](medios/simulacion/video_simulacion_cbf_pid.gif)
+
+Videos en MP4 (24 s cada uno): [misión con filtro CBF](medios/simulacion/video_simulacion_cbf_pid.mp4) · [levantamiento en serpentín a 10 m](medios/simulacion/video_simulacion_lev_pid.mp4)
+
+Los videos son animaciones de la trayectoria que registró la simulación ROS 2 + PX4 SITL + Gazebo (`codigo/simulacion/resultados/*/trayectoria.csv`), reproducida en tiempo acelerado; no son grabaciones de la ventana de Gazebo.
+
+### Entorno de simulación en Gazebo (A1)
+
+| Tarot F450 en Gazebo con autopiloto | Parcela de maíz con mazorcas |
+|---|---|
+| ![Tarot F450 en Gazebo](capturas/A1_simulacion_gazebo/fig02b_tarot_f450_gazebo_autopiloto.jpg) | ![Parcela de maíz](capturas/A1_simulacion_gazebo/fig03a_parcela_vista_general.jpg) |
+
+### Corridas de la simulación
+
+![Trayectorias de las tres corridas](medios/simulacion/trayectorias_tres_corridas.png)
+
+![Altura y error de seguimiento](medios/simulacion/altura_y_error_tres_corridas.png)
+
+![Indicadores por corrida](medios/simulacion/indicadores_corridas.png)
+
+![Detalle del filtro CBF](medios/simulacion/filtro_cbf_detalle.png)
+
+### Línea base de detección (A9 · A10)
+
+![Comparación de modelos CNN](medios/resultados/cnn_comparacion_modelos.png)
+
+![YOLOv8n: entrenamiento y umbral de confianza](medios/resultados/yolov8n_entrenamiento_y_umbral.png)
+
+| Matriz de confusión (ResNet-18, prueba) | Curvas de entrenamiento (ResNet-18) |
+|---|---|
+| ![Matriz de confusión](resultados/linea_base_ka-v0.1/5_cnn/cnn_resnet18_s42/matriz_confusion.png) | ![Curvas](resultados/linea_base_ka-v0.1/5_cnn/cnn_resnet18_s42/curvas.png) |
+
+### Vuelo piloto (A3 · A5 · A8)
+
+| Nitidez de las fotos, vuelo V01 | Nitidez de las fotos, vuelo V02 |
+|---|---|
+| ![Histograma V01](resultados/base_piloto_v0.1/reportes/calidad_umbral400/V01/histograma_nitidez.png) | ![Histograma V02](resultados/base_piloto_v0.1/reportes/calidad_umbral400/V02/histograma_nitidez.png) |
+
+Para regenerar las figuras y los videos:
+
+```bash
+pip install matplotlib numpy imageio imageio-ffmpeg
+python scripts/generar_medios.py
+```
 
 ## Índice de la evidencia
 
