@@ -1,0 +1,1201 @@
+python3 /home/usuario/karaagro/scripts/yolo_ka.py entrenar --data /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/data.yaml --pesos /home/usuario/trabajo/.cache/pesos/yolov8n.pt --proyecto /home/usuario/trabajo/.cache/karaagro/corridas/yolo --nombre yolov8n_s42 --epocas 15 --lote 16 --imgsz 640 --semilla 42 --trabajadores 2
+
+--- stdout
+Ultralytics 8.4.231 🚀 Python-3.13.18 torch-2.15.0+cu132 CPU (Intel Xeon Processor @ 2.10GHz)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=16, bgr=0.0, box=7.5, cache=ram, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/data.yaml, degrees=0.0, deterministic=True, device=cpu, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=15, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=640, iou=None, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=None, mixup=0.0, mode=train, model=/home/usuario/trabajo/.cache/pesos/yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolov8n_s42, nbs=64, nms=None, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/home/usuario/trabajo/.cache/karaagro/corridas/yolo, quantize=None, rect=False, resume=False, retina_masks=True, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=/home/usuario/trabajo/.cache/karaagro/corridas/yolo/yolov8n_s42, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, tile=False, tile_overlap=0.2, time=None, tracker=ultralytics-tracker.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=2, workspace=None
+Overriding model.yaml nc=80 with nc=2
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]                 
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]                  
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]                 
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]                 
+ 22        [15, 18, 21]  1    751702  ultralytics.nn.modules.head.Detect           [2, 16, None, [64, 128, 256]] 
+Model summary: 129 layers, 3,011,238 parameters, 3,011,222 gradients, 8.2 GFLOPs
+
+Transferred 349/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 591.1±440.8 MB/s, size: 1971.6 KB)
+
+[K[34m[1mtrain: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train... 117 images, 2 backgrounds, 0 corrupt: 18% ━━────────── 117/627 310.3it/s 0.1s<1.6s
+[K[34m[1mtrain: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train... 172 images, 4 backgrounds, 0 corrupt: 27% ━━━───────── 172/627 381.6it/s 0.2s<1.2s
+[K[34m[1mtrain: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train... 364 images, 139 backgrounds, 0 corrupt: 58% ━━━━━━╸───── 364/627 841.0it/s 0.3s<0.3s
+[K[34m[1mtrain: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train... 494 images, 182 backgrounds, 0 corrupt: 78% ━━━━━━━━━─── 494/627 974.7it/s 0.4s<0.1s
+[K[34m[1mtrain: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train... 627 images, 182 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 627/627 1.2Kit/s 0.5s
+[34m[1mtrain: [0mNew cache created: /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/train.cache
+WARNING ⚠️ cache='ram' may produce non-deterministic training results. Consider cache='disk' as a deterministic alternative if your disk space allows.
+
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 0% ──────────── 4/627 6.4it/s 0.2s<1:37
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 1% ──────────── 7/627 9.5it/s 0.4s<1:06
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 1% ──────────── 11/627 18.3it/s 0.5s<33.6s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 2% ──────────── 14/627 18.0it/s 0.6s<34.0s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 2% ──────────── 17/627 21.6it/s 0.7s<28.3s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 3% ──────────── 20/627 20.1it/s 0.9s<30.2s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 3% ──────────── 22/627 17.4it/s 1.1s<34.7s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 3% ──────────── 24/627 15.6it/s 1.3s<38.7s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 4% ──────────── 26/627 16.8it/s 1.4s<35.8s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 4% ╸─────────── 28/627 15.1it/s 1.6s<39.7s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 4% ╸─────────── 29/627 13.3it/s 1.7s<44.8s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 4% ╸─────────── 31/627 15.2it/s 1.8s<39.2s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 5% ╸─────────── 34/627 17.1it/s 1.9s<34.7s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 5% ╸─────────── 37/627 18.5it/s 2.0s<31.9s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 6% ╸─────────── 40/627 20.3it/s 2.2s<28.9s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 6% ╸─────────── 43/627 23.0it/s 2.3s<25.3s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 7% ╸─────────── 46/627 24.6it/s 2.4s<23.6s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 7% ╸─────────── 49/627 24.3it/s 2.5s<23.8s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 8% ╸─────────── 51/627 22.3it/s 2.6s<25.9s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 8% ━─────────── 53/627 19.9it/s 2.8s<28.8s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 8% ━─────────── 55/627 18.9it/s 2.9s<30.3s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 9% ━─────────── 57/627 18.3it/s 3.0s<31.2s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 9% ━─────────── 59/627 18.0it/s 3.1s<31.5s
+[K[34m[1mtrain: [0mCaching images (0.0GB RAM): 9% ━─────────── 61/627 17.6it/s 3.2s<32.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 10% ━─────────── 64/627 18.3it/s 3.4s<30.8s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 10% ━─────────── 66/627 17.9it/s 3.5s<31.4s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 10% ━─────────── 68/627 17.6it/s 3.6s<31.7s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 11% ━─────────── 70/627 17.8it/s 3.7s<31.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 11% ━─────────── 72/627 18.1it/s 3.8s<30.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 11% ━─────────── 74/627 17.5it/s 4.0s<31.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 12% ━─────────── 76/627 16.5it/s 4.1s<33.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 12% ━─────────── 78/627 17.4it/s 4.2s<31.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 12% ━╸────────── 80/627 17.3it/s 4.3s<31.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 13% ━╸────────── 82/627 17.6it/s 4.4s<30.9s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 13% ━╸────────── 84/627 17.7it/s 4.5s<30.7s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 13% ━╸────────── 86/627 17.9it/s 4.7s<30.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 14% ━╸────────── 88/627 17.8it/s 4.8s<30.3s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 14% ━╸────────── 90/627 16.9it/s 4.9s<31.8s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 14% ━╸────────── 92/627 16.3it/s 5.0s<32.8s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 14% ━╸────────── 94/627 16.7it/s 5.1s<31.9s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 15% ━╸────────── 96/627 16.5it/s 5.3s<32.1s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 15% ━╸────────── 98/627 15.9it/s 5.4s<33.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 15% ━╸────────── 100/627 16.4it/s 5.5s<32.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 16% ━╸────────── 102/627 16.4it/s 5.6s<32.0s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 16% ━╸────────── 104/627 15.9it/s 5.8s<33.0s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 16% ━━────────── 106/627 15.7it/s 5.9s<33.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 17% ━━────────── 108/627 15.6it/s 6.0s<33.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 17% ━━────────── 110/627 15.6it/s 6.2s<33.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 17% ━━────────── 112/627 15.7it/s 6.3s<32.8s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 18% ━━────────── 114/627 14.4it/s 6.5s<35.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 18% ━━────────── 116/627 14.0it/s 6.6s<36.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 18% ━━────────── 118/627 14.6it/s 6.8s<34.9s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 19% ━━────────── 120/627 15.2it/s 6.9s<33.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 19% ━━────────── 122/627 16.6it/s 7.0s<30.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 19% ━━────────── 124/627 17.5it/s 7.1s<28.7s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 20% ━━────────── 127/627 19.2it/s 7.2s<26.0s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 20% ━━────────── 130/627 21.0it/s 7.3s<23.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 21% ━━╸───────── 133/627 21.8it/s 7.5s<22.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 21% ━━╸───────── 136/627 22.1it/s 7.6s<22.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 22% ━━╸───────── 139/627 22.7it/s 7.7s<21.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 22% ━━╸───────── 142/627 24.1it/s 7.8s<20.1s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 23% ━━╸───────── 145/627 24.1it/s 7.9s<20.0s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 23% ━━╸───────── 148/627 24.1it/s 8.1s<19.9s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 24% ━━╸───────── 151/627 24.3it/s 8.2s<19.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 24% ━━╸───────── 153/627 21.1it/s 8.3s<22.5s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 24% ━━╸───────── 156/627 21.0it/s 8.5s<22.4s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 25% ━━━───────── 159/627 21.2it/s 8.6s<22.1s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 25% ━━━───────── 161/627 20.2it/s 8.7s<23.1s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 26% ━━━───────── 164/627 23.0it/s 8.8s<20.1s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 26% ━━━───────── 167/627 22.7it/s 9.0s<20.2s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 27% ━━━───────── 170/627 22.2it/s 9.1s<20.6s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 27% ━━━───────── 173/627 21.8it/s 9.3s<20.8s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 28% ━━━───────── 176/627 22.1it/s 9.4s<20.4s
+[K[34m[1mtrain: [0mCaching images (0.1GB RAM): 28% ━━━───────── 178/627 20.7it/s 9.5s<21.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 28% ━━━───────── 181/627 22.2it/s 9.6s<20.1s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 29% ━━━╸──────── 183/627 20.5it/s 9.7s<21.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 29% ━━━╸──────── 186/627 21.7it/s 9.9s<20.4s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 30% ━━━╸──────── 192/627 28.4it/s 10.0s<15.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 31% ━━━╸──────── 195/627 28.8it/s 10.1s<15.0s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 31% ━━━╸──────── 197/627 25.8it/s 10.2s<16.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 31% ━━━╸──────── 199/627 22.8it/s 10.3s<18.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 32% ━━━╸──────── 201/627 20.8it/s 10.5s<20.5s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 32% ━━━╸──────── 205/627 22.2it/s 10.6s<19.0s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 33% ━━━╸──────── 207/627 20.4it/s 10.7s<20.6s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 33% ━━━━──────── 209/627 19.3it/s 10.9s<21.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 33% ━━━━──────── 212/627 19.3it/s 11.0s<21.6s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 35% ━━━━──────── 222/627 43.3it/s 11.1s<9.4s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 36% ━━━━──────── 231/627 54.7it/s 11.2s<7.2s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 38% ━━━━╸─────── 240/627 61.5it/s 11.3s<6.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 39% ━━━━╸─────── 249/627 69.9it/s 11.4s<5.4s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 41% ━━━━╸─────── 258/627 75.9it/s 11.5s<4.9s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 42% ━━━━━─────── 267/627 79.1it/s 11.6s<4.6s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 270/627 58.8it/s 11.9s<6.1s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 271/627 42.7it/s 12.1s<8.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 272/627 31.5it/s 12.3s<11.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 273/627 23.6it/s 12.5s<15.0s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 274/627 18.3it/s 12.6s<19.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 43% ━━━━━─────── 275/627 14.6it/s 12.8s<24.1s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 276/627 11.8it/s 13.0s<29.8s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 277/627 10.0it/s 13.2s<34.9s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 278/627 8.8it/s 13.3s<39.7s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 279/627 7.7it/s 13.5s<44.9s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 280/627 7.3it/s 13.7s<47.6s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 281/627 7.0it/s 13.8s<49.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 44% ━━━━━─────── 282/627 6.8it/s 14.0s<51.0s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━─────── 283/627 6.6it/s 14.2s<52.3s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━─────── 284/627 6.4it/s 14.3s<53.2s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━─────── 285/627 6.4it/s 14.5s<53.5s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━─────── 286/627 6.3it/s 14.7s<54.2s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━─────── 287/627 6.3it/s 14.8s<54.2s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 45% ━━━━━╸────── 288/627 6.3it/s 15.0s<54.0s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 289/627 6.2it/s 15.1s<54.6s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 290/627 6.1it/s 15.3s<55.1s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 291/627 6.1it/s 15.5s<55.5s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 292/627 5.5it/s 15.7s<1:01
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 293/627 5.3it/s 15.9s<1:03
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 46% ━━━━━╸────── 294/627 5.3it/s 16.1s<1:03
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 47% ━━━━━╸────── 295/627 5.4it/s 16.3s<1:01
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 47% ━━━━━╸────── 296/627 5.5it/s 16.5s<59.8s
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 47% ━━━━━╸────── 297/627 5.5it/s 16.7s<1:00
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 47% ━━━━━╸────── 298/627 5.4it/s 16.8s<1:00
+[K[34m[1mtrain: [0mCaching images (0.2GB RAM): 47% ━━━━━╸────── 299/627 5.5it/s 17.0s<59.5s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 47% ━━━━━╸────── 300/627 5.7it/s 17.2s<57.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 301/627 5.8it/s 17.4s<56.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 302/627 5.9it/s 17.5s<54.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 303/627 6.0it/s 17.7s<54.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 304/627 5.8it/s 17.9s<56.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 305/627 5.8it/s 18.0s<55.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 306/627 5.8it/s 18.2s<55.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 48% ━━━━━╸────── 307/627 5.9it/s 18.4s<54.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 308/627 5.9it/s 18.5s<53.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 309/627 5.9it/s 18.7s<53.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 310/627 5.7it/s 18.9s<55.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 311/627 5.5it/s 19.1s<57.7s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 312/627 5.4it/s 19.3s<57.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 49% ━━━━━╸────── 313/627 5.7it/s 19.4s<55.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 314/627 5.8it/s 19.6s<53.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 315/627 5.8it/s 19.8s<54.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 316/627 5.1it/s 20.1s<1:00
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 317/627 5.1it/s 20.3s<1:01
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 318/627 5.1it/s 20.5s<1:01
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 50% ━━━━━━────── 319/627 5.2it/s 20.6s<59.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 320/627 5.5it/s 20.8s<56.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 321/627 5.6it/s 21.0s<54.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 322/627 5.7it/s 21.1s<53.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 323/627 5.8it/s 21.3s<52.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 324/627 5.8it/s 21.5s<52.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 325/627 5.6it/s 21.7s<54.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 51% ━━━━━━────── 326/627 5.4it/s 21.9s<56.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 327/627 5.3it/s 22.1s<56.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 328/627 5.0it/s 22.3s<1:00
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 329/627 5.0it/s 22.5s<59.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 330/627 5.2it/s 22.7s<57.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 331/627 5.2it/s 22.9s<57.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 52% ━━━━━━────── 332/627 5.2it/s 23.1s<57.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 333/627 5.3it/s 23.3s<56.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 334/627 5.5it/s 23.4s<53.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 335/627 5.4it/s 23.6s<54.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 336/627 5.5it/s 23.8s<52.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 337/627 5.6it/s 24.0s<51.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 53% ━━━━━━────── 338/627 5.6it/s 24.2s<51.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━────── 339/627 5.6it/s 24.3s<51.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━╸───── 340/627 5.4it/s 24.5s<53.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━╸───── 341/627 5.2it/s 24.7s<55.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━╸───── 342/627 5.2it/s 24.9s<55.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━╸───── 343/627 5.5it/s 25.1s<52.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 54% ━━━━━━╸───── 344/627 5.6it/s 25.3s<50.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 345/627 5.8it/s 25.4s<48.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 346/627 5.8it/s 25.6s<48.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 347/627 5.7it/s 25.8s<49.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 348/627 5.8it/s 26.0s<48.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 349/627 5.8it/s 26.1s<48.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 350/627 5.6it/s 26.3s<49.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 55% ━━━━━━╸───── 351/627 5.4it/s 26.5s<51.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 352/627 5.3it/s 26.7s<51.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 353/627 5.2it/s 26.9s<53.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 354/627 4.9it/s 27.2s<55.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 355/627 5.1it/s 27.3s<52.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 356/627 5.1it/s 27.5s<53.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 56% ━━━━━━╸───── 357/627 5.1it/s 27.7s<52.5s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 358/627 4.7it/s 28.0s<56.7s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 359/627 4.8it/s 28.2s<55.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 360/627 5.0it/s 28.4s<53.7s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 361/627 4.9it/s 28.6s<54.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 362/627 5.0it/s 28.8s<53.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 57% ━━━━━━╸───── 363/627 5.1it/s 29.0s<51.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━╸───── 364/627 5.3it/s 29.1s<49.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━╸───── 365/627 4.7it/s 29.5s<56.3s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━━───── 366/627 4.6it/s 29.7s<56.5s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━━───── 367/627 4.6it/s 29.9s<56.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━━───── 368/627 4.6it/s 30.1s<56.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 58% ━━━━━━━───── 369/627 4.5it/s 30.3s<56.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 370/627 4.6it/s 30.5s<55.5s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 371/627 4.7it/s 30.8s<54.7s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 372/627 4.8it/s 31.0s<53.2s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 373/627 5.1it/s 31.1s<49.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 374/627 5.5it/s 31.3s<46.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 375/627 5.6it/s 31.4s<44.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 59% ━━━━━━━───── 376/627 5.1it/s 31.7s<49.0s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 377/627 5.3it/s 31.9s<47.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 378/627 5.5it/s 32.0s<45.5s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 379/627 5.6it/s 32.2s<44.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 380/627 5.6it/s 32.4s<43.8s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 381/627 5.6it/s 32.6s<43.7s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 60% ━━━━━━━───── 382/627 5.4it/s 32.8s<45.1s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 61% ━━━━━━━───── 383/627 5.6it/s 32.9s<43.6s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 61% ━━━━━━━───── 384/627 5.5it/s 33.1s<44.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 62% ━━━━━━━╸──── 394/627 31.6it/s 33.2s<7.4s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 64% ━━━━━━━╸──── 403/627 46.0it/s 33.4s<4.9s
+[K[34m[1mtrain: [0mCaching images (0.3GB RAM): 65% ━━━━━━━╸──── 411/627 54.5it/s 33.5s<4.0s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 66% ━━━━━━━━──── 419/627 58.9it/s 33.6s<3.5s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 67% ━━━━━━━━──── 422/627 49.2it/s 33.7s<4.2s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 67% ━━━━━━━━──── 425/627 42.2it/s 33.8s<4.8s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 68% ━━━━━━━━──── 428/627 37.6it/s 33.9s<5.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 68% ━━━━━━━━──── 431/627 33.3it/s 34.0s<5.9s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 69% ━━━━━━━━──── 434/627 30.6it/s 34.2s<6.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 69% ━━━━━━━━──── 437/627 29.3it/s 34.3s<6.5s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 70% ━━━━━━━━──── 440/627 27.9it/s 34.4s<6.7s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 70% ━━━━━━━━──── 443/627 26.4it/s 34.5s<7.0s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 71% ━━━━━━━━╸─── 446/627 26.0it/s 34.7s<7.0s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 71% ━━━━━━━━╸─── 449/627 25.6it/s 34.8s<6.9s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 73% ━━━━━━━━╸─── 458/627 39.7it/s 34.9s<4.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 73% ━━━━━━━━╸─── 461/627 36.3it/s 35.0s<4.6s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 75% ━━━━━━━━━─── 471/627 54.9it/s 35.1s<2.8s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 76% ━━━━━━━━━─── 481/627 67.8it/s 35.2s<2.2s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 78% ━━━━━━━━━─── 491/627 76.2it/s 35.3s<1.8s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 78% ━━━━━━━━━─── 492/627 54.9it/s 35.5s<2.5s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 78% ━━━━━━━━━─── 493/627 40.7it/s 35.6s<3.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 78% ━━━━━━━━━─── 494/627 30.6it/s 35.8s<4.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 78% ━━━━━━━━━─── 495/627 23.4it/s 35.9s<5.6s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━─── 496/627 18.3it/s 36.1s<7.1s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━╸── 497/627 14.8it/s 36.2s<8.8s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━╸── 498/627 12.5it/s 36.4s<10.3s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━╸── 499/627 10.9it/s 36.5s<11.7s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━╸── 500/627 9.9it/s 36.7s<12.9s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 79% ━━━━━━━━━╸── 501/627 8.9it/s 36.8s<14.1s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 502/627 8.6it/s 36.9s<14.5s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 503/627 8.3it/s 37.1s<15.0s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 504/627 7.9it/s 37.2s<15.6s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 505/627 7.6it/s 37.4s<16.1s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 506/627 7.3it/s 37.5s<16.5s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 80% ━━━━━━━━━╸── 507/627 7.4it/s 37.6s<16.1s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 81% ━━━━━━━━━╸── 510/627 12.5it/s 37.8s<9.4s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 81% ━━━━━━━━━╸── 513/627 17.1it/s 37.9s<6.7s
+[K[34m[1mtrain: [0mCaching images (0.4GB RAM): 82% ━━━━━━━━━╸── 516/627 20.1it/s 38.0s<5.5s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 82% ━━━━━━━━━╸── 519/627 21.7it/s 38.1s<5.0s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 83% ━━━━━━━━━╸── 521/627 18.6it/s 38.3s<5.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 83% ━━━━━━━━━━── 523/627 16.3it/s 38.4s<6.4s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 83% ━━━━━━━━━━── 525/627 14.4it/s 38.6s<7.1s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 83% ━━━━━━━━━━── 526/627 12.9it/s 38.8s<7.8s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 84% ━━━━━━━━━━── 527/627 11.5it/s 38.9s<8.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 84% ━━━━━━━━━━── 529/627 11.6it/s 39.0s<8.4s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 84% ━━━━━━━━━━── 531/627 11.5it/s 39.2s<8.3s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 84% ━━━━━━━━━━── 532/627 11.1it/s 39.3s<8.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 85% ━━━━━━━━━━── 534/627 11.3it/s 39.5s<8.2s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 85% ━━━━━━━━━━── 536/627 13.8it/s 39.6s<6.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 85% ━━━━━━━━━━── 539/627 15.9it/s 39.7s<5.5s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 86% ━━━━━━━━━━── 542/627 18.0it/s 39.9s<4.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 86% ━━━━━━━━━━── 545/627 19.8it/s 40.0s<4.1s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 87% ━━━━━━━━━━── 547/627 19.2it/s 40.1s<4.2s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 87% ━━━━━━━━━━╸─ 550/627 19.6it/s 40.2s<3.9s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 88% ━━━━━━━━━━╸─ 553/627 19.8it/s 40.4s<3.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 88% ━━━━━━━━━━╸─ 555/627 19.3it/s 40.5s<3.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 88% ━━━━━━━━━━╸─ 557/627 19.3it/s 40.6s<3.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 89% ━━━━━━━━━━╸─ 560/627 20.3it/s 40.7s<3.3s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 89% ━━━━━━━━━━╸─ 563/627 21.3it/s 40.9s<3.0s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 90% ━━━━━━━━━━╸─ 566/627 22.0it/s 41.0s<2.8s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 90% ━━━━━━━━━━╸─ 569/627 22.1it/s 41.1s<2.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 91% ━━━━━━━━━━╸─ 572/627 21.2it/s 41.3s<2.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 91% ━━━━━━━━━━╸─ 574/627 20.7it/s 41.4s<2.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 92% ━━━━━━━━━━━─ 577/627 21.0it/s 41.5s<2.4s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 92% ━━━━━━━━━━━─ 580/627 21.1it/s 41.7s<2.2s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 92% ━━━━━━━━━━━─ 583/627 21.6it/s 41.8s<2.0s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 93% ━━━━━━━━━━━─ 586/627 21.8it/s 41.9s<1.9s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 93% ━━━━━━━━━━━─ 588/627 20.9it/s 42.0s<1.9s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 94% ━━━━━━━━━━━─ 590/627 20.3it/s 42.1s<1.8s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 94% ━━━━━━━━━━━─ 593/627 21.4it/s 42.3s<1.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 94% ━━━━━━━━━━━─ 595/627 20.8it/s 42.4s<1.5s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 95% ━━━━━━━━━━━─ 597/627 19.8it/s 42.5s<1.5s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 95% ━━━━━━━━━━━─ 599/627 19.0it/s 42.6s<1.5s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 95% ━━━━━━━━━━━╸ 601/627 18.5it/s 42.7s<1.4s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 96% ━━━━━━━━━━━╸ 604/627 19.7it/s 42.9s<1.2s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 96% ━━━━━━━━━━━╸ 607/627 21.3it/s 43.0s<0.9s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 97% ━━━━━━━━━━━╸ 610/627 21.9it/s 43.1s<0.8s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 97% ━━━━━━━━━━━╸ 612/627 20.7it/s 43.2s<0.7s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 98% ━━━━━━━━━━━╸ 615/627 21.3it/s 43.3s<0.6s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 98% ━━━━━━━━━━━╸ 618/627 22.4it/s 43.5s<0.4s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 99% ━━━━━━━━━━━╸ 621/627 22.2it/s 43.6s<0.3s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 99% ━━━━━━━━━━━╸ 623/627 21.3it/s 43.7s<0.2s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 99% ━━━━━━━━━━━╸ 626/627 21.4it/s 43.8s<0.0s
+[K[34m[1mtrain: [0mCaching images (0.5GB RAM): 100% ━━━━━━━━━━━━ 627/627 14.3it/s 43.9s
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 1713.1±1520.7 MB/s, size: 3054.1 KB)
+
+[K[34m[1mval: [0mScanning /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/val... 135 images, 51 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 135/135 1.8Kit/s 0.1s
+[34m[1mval: [0mNew cache created: /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/val.cache
+WARNING ⚠️ cache='ram' may produce non-deterministic training results. Consider cache='disk' as a deterministic alternative if your disk space allows.
+
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 2% ──────────── 4/135 8.0it/s 0.1s<16.3s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 4% ╸─────────── 6/135 10.9it/s 0.3s<11.8s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 6% ╸─────────── 9/135 14.7it/s 0.4s<8.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 8% ━─────────── 12/135 17.2it/s 0.5s<7.2s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 10% ━─────────── 14/135 17.9it/s 0.6s<6.8s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 13% ━╸────────── 18/135 23.2it/s 0.7s<5.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 17% ━━────────── 23/135 21.6it/s 1.0s<5.2s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 18% ━━────────── 25/135 18.3it/s 1.2s<6.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 19% ━━────────── 26/135 14.6it/s 1.4s<7.4s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 21% ━━╸───────── 29/135 16.4it/s 1.5s<6.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 23% ━━╸───────── 32/135 17.1it/s 1.7s<6.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 24% ━━╸───────── 33/135 12.8it/s 2.0s<8.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 25% ━━━───────── 34/135 10.5it/s 2.2s<9.6s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 25% ━━━───────── 35/135 9.1it/s 2.4s<10.9s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 26% ━━━───────── 36/135 8.1it/s 2.6s<12.2s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 27% ━━━───────── 37/135 7.3it/s 2.8s<13.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 28% ━━━───────── 38/135 6.6it/s 3.0s<14.8s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 28% ━━━───────── 39/135 6.0it/s 3.2s<16.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 29% ━━━╸──────── 40/135 5.7it/s 3.4s<16.7s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 30% ━━━╸──────── 41/135 5.5it/s 3.6s<17.2s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 31% ━━━╸──────── 42/135 5.4it/s 3.8s<17.1s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 31% ━━━╸──────── 43/135 5.6it/s 3.9s<16.3s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 32% ━━━╸──────── 44/135 4.9it/s 4.3s<18.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 33% ━━━━──────── 45/135 5.1it/s 4.4s<17.6s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 34% ━━━━──────── 46/135 5.3it/s 4.6s<16.6s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 34% ━━━━──────── 47/135 5.6it/s 4.8s<15.7s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 35% ━━━━──────── 48/135 5.7it/s 4.9s<15.4s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 36% ━━━━──────── 49/135 5.6it/s 5.1s<15.3s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 37% ━━━━──────── 50/135 5.6it/s 5.3s<15.1s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 37% ━━━━╸─────── 51/135 5.4it/s 5.5s<15.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 38% ━━━━╸─────── 52/135 5.6it/s 5.7s<14.9s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 39% ━━━━╸─────── 53/135 5.6it/s 5.8s<14.7s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 40% ━━━━╸─────── 54/135 5.7it/s 6.0s<14.2s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 40% ━━━━╸─────── 55/135 5.8it/s 6.2s<13.9s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 41% ━━━━╸─────── 56/135 5.6it/s 6.4s<14.0s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 42% ━━━━━─────── 57/135 5.6it/s 6.5s<13.9s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 42% ━━━━━─────── 58/135 5.7it/s 6.7s<13.5s
+[K[34m[1mval: [0mCaching images (0.0GB RAM): 43% ━━━━━─────── 59/135 5.6it/s 6.9s<13.5s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 44% ━━━━━─────── 60/135 5.5it/s 7.1s<13.6s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 45% ━━━━━─────── 61/135 5.5it/s 7.3s<13.4s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 45% ━━━━━╸────── 62/135 5.7it/s 7.4s<12.8s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 46% ━━━━━╸────── 63/135 5.9it/s 7.6s<12.2s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 47% ━━━━━╸────── 64/135 5.9it/s 7.8s<11.9s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 50% ━━━━━━────── 68/135 14.4it/s 7.9s<4.7s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 51% ━━━━━━────── 70/135 13.7it/s 8.0s<4.7s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 53% ━━━━━━────── 72/135 14.8it/s 8.1s<4.2s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 55% ━━━━━━╸───── 75/135 18.3it/s 8.3s<3.3s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 57% ━━━━━━╸───── 78/135 20.7it/s 8.4s<2.8s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 60% ━━━━━━━───── 82/135 23.4it/s 8.5s<2.3s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 62% ━━━━━━━╸──── 85/135 23.3it/s 8.6s<2.1s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 65% ━━━━━━━╸──── 89/135 24.6it/s 8.8s<1.9s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 66% ━━━━━━━━──── 90/135 19.9it/s 8.9s<2.3s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 68% ━━━━━━━━──── 93/135 20.8it/s 9.0s<2.0s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 71% ━━━━━━━━╸─── 97/135 24.6it/s 9.1s<1.5s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 76% ━━━━━━━━━─── 103/135 32.7it/s 9.3s<1.0s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 79% ━━━━━━━━━╸── 107/135 31.1it/s 9.4s<0.9s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 81% ━━━━━━━━━╸── 110/135 26.7it/s 9.6s<0.9s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 84% ━━━━━━━━━━── 114/135 28.9it/s 9.7s<0.7s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 85% ━━━━━━━━━━── 116/135 22.8it/s 9.9s<0.8s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 87% ━━━━━━━━━━── 118/135 20.8it/s 10.1s<0.8s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 88% ━━━━━━━━━━╸─ 120/135 18.7it/s 10.2s<0.8s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 91% ━━━━━━━━━━╸─ 123/135 20.0it/s 10.3s<0.6s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 93% ━━━━━━━━━━━─ 126/135 21.2it/s 10.5s<0.4s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 94% ━━━━━━━━━━━─ 127/135 17.1it/s 10.6s<0.5s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 97% ━━━━━━━━━━━╸ 131/135 20.8it/s 10.7s<0.2s
+[K[34m[1mval: [0mCaching images (0.1GB RAM): 100% ━━━━━━━━━━━━ 135/135 12.5it/s 10.8s
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.01' and determining best 'optimizer' and 'lr0' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.001667, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Using 627 train, 135 val images for fraction=1.0 at imgsz=640
+Using 0 dataloader workers
+Logging results to [1m/home/usuario/trabajo/.cache/karaagro/corridas/yolo/yolov8n_s42[0m
+Starting training for 15 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       1/15         0G      2.098      5.222      2.092         56        640: 0% ──────────── 0/40  13.2s
+[K       1/15         0G      2.263      4.595       2.19        132        640: 2% ──────────── 1/40 32.3s/it 22.9s<21:00
+[K       1/15         0G      2.343      4.625      2.227         72        640: 5% ╸─────────── 2/40 20.3s/it 33.7s<12:51
+[K       1/15         0G      2.379      4.477      2.207        145        640: 7% ╸─────────── 3/40 15.2s/it 43.3s<9:22
+[K       1/15         0G      2.426      4.405       2.21        129        640: 10% ━─────────── 4/40 12.8s/it 52.7s<7:42
+[K       1/15         0G      2.403      4.318      2.201        107        640: 12% ━─────────── 5/40 11.6s/it 1:02<6:46
+[K       1/15         0G      2.355      4.208      2.191         77        640: 15% ━╸────────── 6/40 10.6s/it 1:11<6:00
+[K       1/15         0G      2.375      4.101      2.206        132        640: 17% ━━────────── 7/40 10.0s/it 1:20<5:29
+[K       1/15         0G      2.397      4.025      2.221        161        640: 20% ━━────────── 8/40 9.7s/it 1:29<5:10
+[K       1/15         0G      2.424      4.023      2.239        110        640: 22% ━━╸───────── 9/40 9.6s/it 1:38<4:58
+[K       1/15         0G      2.391      3.943      2.225         89        640: 25% ━━━───────── 10/40 9.4s/it 1:47<4:43
+[K       1/15         0G      2.398      3.907      2.231        116        640: 27% ━━━───────── 11/40 9.4s/it 1:57<4:34
+[K       1/15         0G      2.396       3.89      2.224         86        640: 30% ━━━╸──────── 12/40 9.2s/it 2:06<4:19
+[K       1/15         0G      2.387      3.836      2.221        122        640: 32% ━━━╸──────── 13/40 9.5s/it 2:16<4:16
+[K       1/15         0G      2.366      3.798      2.213         96        640: 35% ━━━━──────── 14/40 9.0s/it 2:24<3:55
+[K       1/15         0G      2.346       3.76      2.195        104        640: 37% ━━━━──────── 15/40 8.8s/it 2:32<3:40
+[K       1/15         0G      2.347      3.716      2.195        149        640: 40% ━━━━╸─────── 16/40 8.7s/it 2:41<3:29
+[K       1/15         0G      2.332      3.671      2.184        110        640: 42% ━━━━━─────── 17/40 8.8s/it 2:50<3:22
+[K       1/15         0G      2.323       3.66      2.181         79        640: 45% ━━━━━─────── 18/40 8.7s/it 2:58<3:11
+[K       1/15         0G      2.323      3.632       2.18        115        640: 47% ━━━━━╸────── 19/40 8.5s/it 3:06<2:59
+[K       1/15         0G      2.324      3.617       2.18        112        640: 50% ━━━━━━────── 20/40 8.5s/it 3:15<2:50
+[K       1/15         0G      2.322      3.594      2.182         97        640: 52% ━━━━━━────── 21/40 8.5s/it 3:23<2:41
+[K       1/15         0G       2.31      3.566      2.172         94        640: 55% ━━━━━━╸───── 22/40 8.4s/it 3:31<2:32
+[K       1/15         0G      2.295       3.55      2.163         91        640: 57% ━━━━━━╸───── 23/40 8.5s/it 3:40<2:24
+[K       1/15         0G      2.293      3.528      2.159        122        640: 60% ━━━━━━━───── 24/40 8.3s/it 3:48<2:13
+[K       1/15         0G      2.286      3.514      2.157         82        640: 62% ━━━━━━━───── 25/40 8.3s/it 3:56<2:05
+[K       1/15         0G      2.272      3.488      2.152         69        640: 65% ━━━━━━━╸──── 26/40 8.3s/it 4:04<1:56
+[K       1/15         0G       2.28       3.47      2.151        134        640: 67% ━━━━━━━━──── 27/40 8.4s/it 4:13<1:49
+[K       1/15         0G      2.284      3.458      2.146         91        640: 70% ━━━━━━━━──── 28/40 8.4s/it 4:22<1:41
+[K       1/15         0G      2.285      3.447       2.15        108        640: 72% ━━━━━━━━╸─── 29/40 8.7s/it 4:31<1:35
+[K       1/15         0G      2.284       3.43      2.147        100        640: 75% ━━━━━━━━━─── 30/40 8.7s/it 4:40<1:27
+[K       1/15         0G      2.286       3.41      2.145        136        640: 77% ━━━━━━━━━─── 31/40 8.7s/it 4:49<1:18
+[K       1/15         0G       2.28      3.394       2.14        114        640: 80% ━━━━━━━━━╸── 32/40 8.7s/it 4:57<1:10
+[K       1/15         0G      2.274      3.379      2.134         94        640: 82% ━━━━━━━━━╸── 33/40 8.8s/it 5:06<1:01
+[K       1/15         0G      2.277      3.369      2.135        124        640: 85% ━━━━━━━━━━── 34/40 8.8s/it 5:15<52.6s
+[K       1/15         0G      2.278      3.354      2.134        124        640: 87% ━━━━━━━━━━── 35/40 8.8s/it 5:24<43.9s
+[K       1/15         0G       2.27      3.342       2.13         75        640: 90% ━━━━━━━━━━╸─ 36/40 8.5s/it 5:32<34.2s
+[K       1/15         0G       2.27      3.327      2.129        117        640: 92% ━━━━━━━━━━━─ 37/40 8.6s/it 5:40<25.8s
+[K       1/15         0G      2.263      3.308      2.124        111        640: 95% ━━━━━━━━━━━─ 38/40 8.6s/it 5:49<17.3s
+[K       1/15         0G      2.247      3.289      2.115         11        640: 97% ━━━━━━━━━━━╸ 39/40 3.6s/it 5:51<3.6s
+[K       1/15         0G      2.247      3.289      2.115         11        640: 100% ━━━━━━━━━━━━ 40/40 8.8s/it 5:51
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 21.2s/it 6.4s<1:25
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 11.4s/it 11.9s<34.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 9.9s/it 19.4s<19.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 8.3s/it 25.4s<8.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 5.3s/it 26.6s
+                   all        135        443      0.509       0.17     0.0906     0.0366
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       2/15         0G       2.17       2.89      1.966         96        640: 0% ──────────── 0/40  8.3s
+[K       2/15         0G      2.116      2.844      2.026        121        640: 2% ──────────── 1/40 28.7s/it 16.9s<18:38
+[K       2/15         0G      2.132      2.851      2.039        124        640: 5% ╸─────────── 2/40 16.4s/it 25.1s<10:23
+[K       2/15         0G      2.049      2.763      1.987         98        640: 7% ╸─────────── 3/40 12.9s/it 33.7s<7:57
+[K       2/15         0G      2.143      2.801      2.035        155        640: 10% ━─────────── 4/40 11.2s/it 42.2s<6:43
+[K       2/15         0G       2.14       2.82       2.04         82        640: 12% ━─────────── 5/40 10.0s/it 50.3s<5:51
+[K       2/15         0G       2.13      2.792      2.034         97        640: 15% ━╸────────── 6/40 9.4s/it 58.4s<5:18
+[K       2/15         0G      2.127      2.792      2.025         87        640: 17% ━━────────── 7/40 9.0s/it 1:07<4:58
+[K       2/15         0G       2.13      2.779      2.022        109        640: 20% ━━────────── 8/40 8.8s/it 1:15<4:42
+[K       2/15         0G      2.138      2.776      2.029        104        640: 22% ━━╸───────── 9/40 8.7s/it 1:24<4:30
+[K       2/15         0G      2.114      2.761       2.02         60        640: 25% ━━━───────── 10/40 8.4s/it 1:31<4:13
+[K       2/15         0G      2.098      2.751      2.016         78        640: 27% ━━━───────── 11/40 8.8s/it 1:41<4:16
+[K       2/15         0G      2.116      2.774      2.027        138        640: 30% ━━━╸──────── 12/40 8.7s/it 1:50<4:02
+[K       2/15         0G      2.128       2.79      2.039        113        640: 32% ━━━╸──────── 13/40 8.8s/it 1:59<3:57
+[K       2/15         0G      2.125       2.78      2.042        100        640: 35% ━━━━──────── 14/40 8.6s/it 2:07<3:44
+[K       2/15         0G      2.143      2.772      2.049        180        640: 37% ━━━━──────── 15/40 8.6s/it 2:15<3:34
+[K       2/15         0G      2.141      2.758      2.045        118        640: 40% ━━━━╸─────── 16/40 8.7s/it 2:25<3:30
+[K       2/15         0G      2.146      2.748      2.046        127        640: 42% ━━━━━─────── 17/40 8.9s/it 2:34<3:24
+[K       2/15         0G      2.152      2.737      2.048        129        640: 45% ━━━━━─────── 18/40 8.8s/it 2:42<3:14
+[K       2/15         0G      2.162      2.738      2.053        123        640: 47% ━━━━━╸────── 19/40 8.7s/it 2:51<3:03
+[K       2/15         0G      2.166      2.735      2.054        145        640: 50% ━━━━━━────── 20/40 8.7s/it 3:00<2:54
+[K       2/15         0G      2.169      2.725      2.051        138        640: 52% ━━━━━━────── 21/40 8.7s/it 3:08<2:46
+[K       2/15         0G      2.156      2.717      2.045         86        640: 55% ━━━━━━╸───── 22/40 8.8s/it 3:17<2:38
+[K       2/15         0G      2.163      2.713      2.045        137        640: 57% ━━━━━━╸───── 23/40 8.6s/it 3:26<2:26
+[K       2/15         0G      2.166      2.712      2.043        122        640: 60% ━━━━━━━───── 24/40 8.5s/it 3:34<2:16
+[K       2/15         0G      2.175      2.709      2.041        180        640: 62% ━━━━━━━───── 25/40 8.6s/it 3:43<2:09
+[K       2/15         0G      2.181      2.709      2.041        177        640: 65% ━━━━━━━╸──── 26/40 8.4s/it 3:51<1:58
+[K       2/15         0G      2.184      2.701       2.04        135        640: 67% ━━━━━━━━──── 27/40 8.4s/it 3:59<1:49
+[K       2/15         0G       2.19      2.692      2.038        184        640: 70% ━━━━━━━━──── 28/40 8.2s/it 4:07<1:39
+[K       2/15         0G      2.187        2.7      2.034         83        640: 72% ━━━━━━━━╸─── 29/40 8.2s/it 4:15<1:30
+[K       2/15         0G      2.183      2.699      2.033        110        640: 75% ━━━━━━━━━─── 30/40 8.3s/it 4:23<1:23
+[K       2/15         0G      2.181      2.702      2.031        115        640: 77% ━━━━━━━━━─── 31/40 8.2s/it 4:32<1:14
+[K       2/15         0G      2.185      2.702      2.035         81        640: 80% ━━━━━━━━━╸── 32/40 8.1s/it 4:40<1:05
+[K       2/15         0G      2.186      2.697      2.033        137        640: 82% ━━━━━━━━━╸── 33/40 8.1s/it 4:48<56.9s
+[K       2/15         0G      2.188      2.697      2.032         85        640: 85% ━━━━━━━━━━── 34/40 8.2s/it 4:56<49.4s
+[K       2/15         0G      2.191        2.7      2.035         85        640: 87% ━━━━━━━━━━── 35/40 8.2s/it 5:04<41.2s
+[K       2/15         0G      2.194      2.701      2.035        100        640: 90% ━━━━━━━━━━╸─ 36/40 8.2s/it 5:12<32.8s
+[K       2/15         0G      2.199      2.706      2.036         91        640: 92% ━━━━━━━━━━━─ 37/40 8.1s/it 5:20<24.2s
+[K       2/15         0G      2.204       2.71      2.038        145        640: 95% ━━━━━━━━━━━─ 38/40 8.1s/it 5:28<16.2s
+[K       2/15         0G      2.206      2.713      2.037         27        640: 97% ━━━━━━━━━━━╸ 39/40 3.6s/it 5:30<3.6s
+[K       2/15         0G      2.206      2.713      2.037         27        640: 100% ━━━━━━━━━━━━ 40/40 8.3s/it 5:30
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 16.1s/it 4.8s<1:05
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.6s/it 9.0s<25.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.7s/it 15.1s<15.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.1s/it 19.3s<6.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.0s/it 20.1s
+                   all        135        443      0.653      0.195      0.138     0.0356
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       3/15         0G      2.306      2.674      2.046        129        640: 0% ──────────── 0/40  8.0s
+[K       3/15         0G      2.247      2.644      2.008        103        640: 2% ──────────── 1/40 26.0s/it 15.8s<16:54
+[K       3/15         0G      2.223      2.611      1.982        116        640: 5% ╸─────────── 2/40 15.6s/it 23.9s<9:53
+[K       3/15         0G      2.206      2.624      1.966        154        640: 7% ╸─────────── 3/40 12.4s/it 32.3s<7:40
+[K       3/15         0G      2.217      2.608      1.982        141        640: 10% ━─────────── 4/40 10.7s/it 40.5s<6:27
+[K       3/15         0G      2.225      2.617      1.985        106        640: 12% ━─────────── 5/40 9.7s/it 48.4s<5:40
+[K       3/15         0G      2.209      2.615      1.998         59        640: 15% ━╸────────── 6/40 9.1s/it 56.3s<5:09
+[K       3/15         0G      2.194      2.591      2.001         77        640: 17% ━━────────── 7/40 8.7s/it 1:04<4:47
+[K       3/15         0G      2.206      2.596       2.01        137        640: 20% ━━────────── 8/40 8.5s/it 1:12<4:32
+[K       3/15         0G      2.192      2.583          2         99        640: 22% ━━╸───────── 9/40 8.3s/it 1:20<4:18
+[K       3/15         0G      2.202       2.57      2.007        104        640: 25% ━━━───────── 10/40 8.4s/it 1:29<4:11
+[K       3/15         0G      2.212      2.557       2.01        163        640: 27% ━━━───────── 11/40 8.4s/it 1:37<4:03
+[K       3/15         0G      2.204      2.541      2.003        112        640: 30% ━━━╸──────── 12/40 8.2s/it 1:45<3:49
+[K       3/15         0G      2.212      2.562      2.014         77        640: 32% ━━━╸──────── 13/40 8.1s/it 1:53<3:39
+[K       3/15         0G      2.226      2.566      2.024         90        640: 35% ━━━━──────── 14/40 8.2s/it 2:01<3:33
+[K       3/15         0G      2.215      2.568      2.021        109        640: 37% ━━━━──────── 15/40 8.2s/it 2:09<3:24
+[K       3/15         0G      2.219      2.567      2.019        128        640: 40% ━━━━╸─────── 16/40 8.2s/it 2:17<3:16
+[K       3/15         0G      2.239      2.579      2.025        174        640: 42% ━━━━━─────── 17/40 8.2s/it 2:26<3:08
+[K       3/15         0G      2.241      2.584      2.027        103        640: 45% ━━━━━─────── 18/40 8.2s/it 2:34<3:00
+[K       3/15         0G       2.23      2.581      2.022         91        640: 47% ━━━━━╸────── 19/40 8.2s/it 2:42<2:53
+[K       3/15         0G       2.23      2.578       2.02        107        640: 50% ━━━━━━────── 20/40 8.3s/it 2:51<2:46
+[K       3/15         0G      2.232      2.576      2.022        116        640: 52% ━━━━━━────── 21/40 8.3s/it 2:59<2:37
+[K       3/15         0G      2.228      2.572      2.021        119        640: 55% ━━━━━━╸───── 22/40 8.2s/it 3:07<2:27
+[K       3/15         0G       2.22      2.582      2.024         76        640: 57% ━━━━━━╸───── 23/40 8.3s/it 3:15<2:20
+[K       3/15         0G      2.221      2.587      2.026        107        640: 60% ━━━━━━━───── 24/40 8.4s/it 3:24<2:14
+[K       3/15         0G      2.215      2.589      2.027         98        640: 62% ━━━━━━━───── 25/40 8.3s/it 3:32<2:04
+[K       3/15         0G      2.212      2.584      2.025        135        640: 65% ━━━━━━━╸──── 26/40 8.3s/it 3:40<1:56
+[K       3/15         0G      2.218      2.592      2.031         96        640: 67% ━━━━━━━━──── 27/40 8.0s/it 3:48<1:45
+[K       3/15         0G      2.217      2.604      2.032         86        640: 70% ━━━━━━━━──── 28/40 8.1s/it 3:56<1:37
+[K       3/15         0G      2.215      2.596       2.03        123        640: 72% ━━━━━━━━╸─── 29/40 8.2s/it 4:04<1:30
+[K       3/15         0G      2.221      2.594      2.032        148        640: 75% ━━━━━━━━━─── 30/40 8.3s/it 4:13<1:23
+[K       3/15         0G       2.22      2.587      2.031        131        640: 77% ━━━━━━━━━─── 31/40 8.4s/it 4:22<1:16
+[K       3/15         0G       2.22      2.592      2.034         84        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:30<1:08
+[K       3/15         0G      2.216      2.594      2.034        102        640: 82% ━━━━━━━━━╸── 33/40 8.3s/it 4:38<58.4s
+[K       3/15         0G       2.21      2.589      2.031         91        640: 85% ━━━━━━━━━━── 34/40 8.3s/it 4:47<49.9s
+[K       3/15         0G      2.215      2.587      2.033        101        640: 87% ━━━━━━━━━━── 35/40 8.3s/it 4:55<41.4s
+[K       3/15         0G      2.213      2.584      2.031         69        640: 90% ━━━━━━━━━━╸─ 36/40 8.4s/it 5:03<33.5s
+[K       3/15         0G      2.211      2.583       2.03        104        640: 92% ━━━━━━━━━━━─ 37/40 8.5s/it 5:12<25.4s
+[K       3/15         0G      2.215      2.583      2.033        145        640: 95% ━━━━━━━━━━━─ 38/40 8.3s/it 5:20<16.6s
+[K       3/15         0G      2.208       2.62      2.038          5        640: 97% ━━━━━━━━━━━╸ 39/40 3.5s/it 5:21<3.5s
+[K       3/15         0G      2.208       2.62      2.038          5        640: 100% ━━━━━━━━━━━━ 40/40 8.0s/it 5:21
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 16.9s/it 5.1s<1:08
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 9.3s/it 9.6s<27.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 8.2s/it 16.2s<16.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.6s/it 20.7s<6.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.3s/it 21.6s
+                   all        135        443      0.691      0.227      0.204     0.0845
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       4/15         0G      2.223      2.761      1.976         79        640: 0% ──────────── 0/40  8.5s
+[K       4/15         0G      2.169      2.619      2.013        103        640: 2% ──────────── 1/40 28.1s/it 17.0s<18:15
+[K       4/15         0G      2.233      2.574      2.024        153        640: 5% ╸─────────── 2/40 16.6s/it 25.5s<10:31
+[K       4/15         0G      2.258      2.577      2.066        123        640: 7% ╸─────────── 3/40 12.9s/it 34.0s<7:58
+[K       4/15         0G       2.22      2.537      2.045        106        640: 10% ━─────────── 4/40 11.0s/it 42.1s<6:36
+[K       4/15         0G       2.21      2.536      2.045         95        640: 12% ━─────────── 5/40 9.9s/it 50.2s<5:46
+[K       4/15         0G      2.238       2.57      2.058        148        640: 15% ━╸────────── 6/40 9.2s/it 58.1s<5:13
+[K       4/15         0G      2.237      2.561      2.062        125        640: 17% ━━────────── 7/40 8.9s/it 1:06<4:54
+[K       4/15         0G      2.254      2.568      2.078        123        640: 20% ━━────────── 8/40 8.7s/it 1:15<4:39
+[K       4/15         0G      2.271      2.574      2.085        160        640: 22% ━━╸───────── 9/40 8.5s/it 1:23<4:24
+[K       4/15         0G      2.279      2.573      2.083        116        640: 25% ━━━───────── 10/40 8.4s/it 1:31<4:12
+[K       4/15         0G      2.269      2.572      2.083        120        640: 27% ━━━───────── 11/40 8.5s/it 1:40<4:07
+[K       4/15         0G      2.266      2.575      2.092         67        640: 30% ━━━╸──────── 12/40 8.5s/it 1:48<3:58
+[K       4/15         0G      2.265      2.567      2.092        123        640: 32% ━━━╸──────── 13/40 8.5s/it 1:57<3:50
+[K       4/15         0G       2.27      2.579      2.098        108        640: 35% ━━━━──────── 14/40 8.8s/it 2:06<3:48
+[K       4/15         0G      2.283      2.588        2.1        183        640: 37% ━━━━──────── 15/40 8.9s/it 2:15<3:41
+[K       4/15         0G      2.263      2.577      2.093         88        640: 40% ━━━━╸─────── 16/40 8.8s/it 2:24<3:30
+[K       4/15         0G      2.253      2.581      2.093         76        640: 42% ━━━━━─────── 17/40 8.7s/it 2:32<3:21
+[K       4/15         0G       2.26      2.597      2.097         97        640: 45% ━━━━━─────── 18/40 8.9s/it 2:42<3:16
+[K       4/15         0G      2.257      2.593      2.097        112        640: 47% ━━━━━╸────── 19/40 8.9s/it 2:51<3:07
+[K       4/15         0G      2.259      2.594      2.097        129        640: 50% ━━━━━━────── 20/40 8.9s/it 2:59<2:57
+[K       4/15         0G      2.261      2.599      2.101         86        640: 52% ━━━━━━────── 21/40 8.7s/it 3:08<2:46
+[K       4/15         0G      2.253      2.591      2.095         88        640: 55% ━━━━━━╸───── 22/40 8.9s/it 3:17<2:40
+[K       4/15         0G      2.251      2.589      2.093        116        640: 57% ━━━━━━╸───── 23/40 8.9s/it 3:26<2:31
+[K       4/15         0G      2.247      2.582      2.089         88        640: 60% ━━━━━━━───── 24/40 8.8s/it 3:35<2:21
+[K       4/15         0G      2.248       2.58      2.085        134        640: 62% ━━━━━━━───── 25/40 8.8s/it 3:44<2:13
+[K       4/15         0G      2.243      2.574      2.083         86        640: 65% ━━━━━━━╸──── 26/40 8.9s/it 3:53<2:04
+[K       4/15         0G      2.238      2.567      2.078        104        640: 67% ━━━━━━━━──── 27/40 8.8s/it 4:01<1:55
+[K       4/15         0G       2.24      2.559      2.078        107        640: 70% ━━━━━━━━──── 28/40 8.6s/it 4:09<1:43
+[K       4/15         0G      2.241      2.555       2.08        106        640: 72% ━━━━━━━━╸─── 29/40 8.5s/it 4:18<1:33
+[K       4/15         0G      2.245      2.553       2.08        128        640: 75% ━━━━━━━━━─── 30/40 8.6s/it 4:27<1:26
+[K       4/15         0G       2.25      2.554      2.077        154        640: 77% ━━━━━━━━━─── 31/40 8.7s/it 4:36<1:19
+[K       4/15         0G      2.253      2.552       2.08        102        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:44<1:08
+[K       4/15         0G      2.254      2.552       2.08        106        640: 82% ━━━━━━━━━╸── 33/40 8.6s/it 4:52<59.9s
+[K       4/15         0G      2.258      2.551       2.08        107        640: 85% ━━━━━━━━━━── 34/40 8.4s/it 5:00<50.5s
+[K       4/15         0G      2.259      2.545       2.08        124        640: 87% ━━━━━━━━━━── 35/40 8.3s/it 5:09<41.7s
+[K       4/15         0G      2.261      2.545      2.078        114        640: 90% ━━━━━━━━━━╸─ 36/40 8.4s/it 5:17<33.5s
+[K       4/15         0G      2.263      2.543      2.076        130        640: 92% ━━━━━━━━━━━─ 37/40 8.6s/it 5:26<25.7s
+[K       4/15         0G      2.266      2.539      2.074        125        640: 95% ━━━━━━━━━━━─ 38/40 8.4s/it 5:34<16.9s
+[K       4/15         0G      2.276      2.548      2.077         20        640: 97% ━━━━━━━━━━━╸ 39/40 3.5s/it 5:36<3.5s
+[K       4/15         0G      2.276      2.548      2.077         20        640: 100% ━━━━━━━━━━━━ 40/40 8.4s/it 5:36
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 17.4s/it 5.2s<1:10
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 9.7s/it 10.0s<29.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 8.4s/it 16.3s<16.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.6s/it 20.8s<6.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.3s/it 21.6s
+                   all        135        443      0.293      0.194      0.166     0.0825
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       5/15         0G      2.179      2.545      1.951        109        640: 0% ──────────── 0/40  8.3s
+[K       5/15         0G      2.184      2.572      2.008         92        640: 2% ──────────── 1/40 27.6s/it 16.6s<17:58
+[K       5/15         0G      2.203      2.497       1.98        153        640: 5% ╸─────────── 2/40 16.7s/it 25.2s<10:34
+[K       5/15         0G      2.198      2.553       1.99         85        640: 7% ╸─────────── 3/40 12.7s/it 33.4s<7:49
+[K       5/15         0G      2.136      2.534      1.967         68        640: 10% ━─────────── 4/40 10.8s/it 41.4s<6:29
+[K       5/15         0G      2.166      2.528      1.973        156        640: 12% ━─────────── 5/40 10.0s/it 49.9s<5:49
+[K       5/15         0G      2.169      2.499      1.968        161        640: 15% ━╸────────── 6/40 9.5s/it 58.5s<5:24
+[K       5/15         0G      2.184       2.49      1.976        129        640: 17% ━━────────── 7/40 9.0s/it 1:07<4:58
+[K       5/15         0G      2.186      2.477      1.977        108        640: 20% ━━────────── 8/40 8.8s/it 1:15<4:42
+[K       5/15         0G       2.17      2.487      1.974         87        640: 22% ━━╸───────── 9/40 8.7s/it 1:23<4:31
+[K       5/15         0G      2.173      2.496      1.977        100        640: 25% ━━━───────── 10/40 8.5s/it 1:31<4:14
+[K       5/15         0G      2.163      2.474      1.973        105        640: 27% ━━━───────── 11/40 8.3s/it 1:39<4:02
+[K       5/15         0G      2.147      2.468      1.973         60        640: 30% ━━━╸──────── 12/40 8.2s/it 1:47<3:51
+[K       5/15         0G      2.155      2.465      1.972        131        640: 32% ━━━╸──────── 13/40 8.3s/it 1:56<3:44
+[K       5/15         0G      2.157      2.457      1.969         96        640: 35% ━━━━──────── 14/40 8.3s/it 2:04<3:35
+[K       5/15         0G      2.154      2.446      1.972        114        640: 37% ━━━━──────── 15/40 8.3s/it 2:13<3:28
+[K       5/15         0G      2.159      2.455      1.974        108        640: 40% ━━━━╸─────── 16/40 8.2s/it 2:21<3:18
+[K       5/15         0G      2.166      2.453      1.979        115        640: 42% ━━━━━─────── 17/40 8.2s/it 2:29<3:09
+[K       5/15         0G      2.149      2.443      1.972         95        640: 45% ━━━━━─────── 18/40 8.2s/it 2:37<3:01
+[K       5/15         0G      2.155       2.45      1.981         91        640: 47% ━━━━━╸────── 19/40 8.2s/it 2:45<2:53
+[K       5/15         0G      2.157      2.431      1.983        104        640: 50% ━━━━━━────── 20/40 8.2s/it 2:53<2:44
+[K       5/15         0G      2.163       2.43      1.986        114        640: 52% ━━━━━━────── 21/40 8.2s/it 3:02<2:36
+[K       5/15         0G      2.171      2.434      1.989        145        640: 55% ━━━━━━╸───── 22/40 8.2s/it 3:10<2:28
+[K       5/15         0G       2.17      2.444      1.992         84        640: 57% ━━━━━━╸───── 23/40 8.2s/it 3:18<2:19
+[K       5/15         0G      2.178      2.442      1.991        187        640: 60% ━━━━━━━───── 24/40 8.2s/it 3:26<2:12
+[K       5/15         0G      2.177      2.434      1.993        110        640: 62% ━━━━━━━───── 25/40 8.3s/it 3:35<2:04
+[K       5/15         0G      2.178       2.43      1.994        120        640: 65% ━━━━━━━╸──── 26/40 8.2s/it 3:43<1:55
+[K       5/15         0G      2.177      2.432      1.996         81        640: 67% ━━━━━━━━──── 27/40 8.4s/it 3:52<1:49
+[K       5/15         0G      2.176      2.435      1.997        103        640: 70% ━━━━━━━━──── 28/40 8.5s/it 4:00<1:42
+[K       5/15         0G      2.177      2.427      1.996        112        640: 72% ━━━━━━━━╸─── 29/40 8.6s/it 4:09<1:34
+[K       5/15         0G      2.176      2.429      1.998         78        640: 75% ━━━━━━━━━─── 30/40 8.5s/it 4:18<1:25
+[K       5/15         0G      2.176      2.429          2        125        640: 77% ━━━━━━━━━─── 31/40 8.6s/it 4:26<1:17
+[K       5/15         0G      2.186      2.437      2.007        107        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:35<1:08
+[K       5/15         0G       2.19      2.441      2.009        148        640: 82% ━━━━━━━━━╸── 33/40 8.6s/it 4:43<1:00
+[K       5/15         0G      2.194      2.445      2.011        118        640: 85% ━━━━━━━━━━── 34/40 8.6s/it 4:52<51.5s
+[K       5/15         0G      2.197      2.445       2.01        161        640: 87% ━━━━━━━━━━── 35/40 8.6s/it 5:01<43.0s
+[K       5/15         0G      2.196      2.443       2.01         92        640: 90% ━━━━━━━━━━╸─ 36/40 8.6s/it 5:09<34.5s
+[K       5/15         0G      2.201      2.445       2.01        149        640: 92% ━━━━━━━━━━━─ 37/40 8.7s/it 5:18<26.0s
+[K       5/15         0G      2.205      2.445      2.011        123        640: 95% ━━━━━━━━━━━─ 38/40 8.8s/it 5:27<17.6s
+[K       5/15         0G      2.207       2.46      2.007          9        640: 97% ━━━━━━━━━━━╸ 39/40 3.8s/it 5:29<3.8s
+[K       5/15         0G      2.207       2.46      2.007          9        640: 100% ━━━━━━━━━━━━ 40/40 8.2s/it 5:29
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 17.7s/it 5.3s<1:11
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 10.0s/it 10.2s<29.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 8.3s/it 16.2s<16.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.5s/it 20.6s<6.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.3s/it 21.4s
+                   all        135        443      0.406      0.188      0.186     0.0915
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       6/15         0G       2.52       2.97      2.107         63        640: 0% ──────────── 0/40  8.3s
+[K       6/15         0G      2.299      2.762      2.098         49        640: 2% ──────────── 1/40 28.5s/it 16.8s<18:31
+[K       6/15         0G      2.434      2.904      2.207         53        640: 5% ╸─────────── 2/40 16.9s/it 25.5s<10:41
+[K       6/15         0G       2.48      2.962        2.2         51        640: 7% ╸─────────── 3/40 12.6s/it 33.3s<7:45
+[K       6/15         0G      2.508      2.936      2.204         75        640: 10% ━─────────── 4/40 10.7s/it 41.3s<6:25
+[K       6/15         0G      2.496      2.934      2.213         57        640: 12% ━─────────── 5/40 9.9s/it 49.7s<5:46
+[K       6/15         0G      2.482      2.935      2.206         55        640: 15% ━╸────────── 6/40 9.4s/it 58.1s<5:20
+[K       6/15         0G      2.507      2.912      2.203         88        640: 17% ━━────────── 7/40 9.0s/it 1:06<4:56
+[K       6/15         0G      2.471      2.872      2.197         47        640: 20% ━━────────── 8/40 8.6s/it 1:14<4:35
+[K       6/15         0G      2.453      2.875      2.198         52        640: 22% ━━╸───────── 9/40 8.6s/it 1:23<4:26
+[K       6/15         0G      2.448      2.874      2.192         71        640: 25% ━━━───────── 10/40 8.5s/it 1:31<4:15
+[K       6/15         0G      2.424      2.862      2.181         37        640: 27% ━━━───────── 11/40 8.6s/it 1:40<4:09
+[K       6/15         0G      2.403       2.83      2.165         52        640: 30% ━━━╸──────── 12/40 8.6s/it 1:49<4:02
+[K       6/15         0G      2.389      2.828      2.174         39        640: 32% ━━━╸──────── 13/40 8.5s/it 1:57<3:49
+[K       6/15         0G      2.402      2.827      2.182         95        640: 35% ━━━━──────── 14/40 8.4s/it 2:05<3:37
+[K       6/15         0G      2.408      2.828       2.18         92        640: 37% ━━━━──────── 15/40 8.3s/it 2:13<3:28
+[K       6/15         0G      2.409      2.826       2.18        102        640: 40% ━━━━╸─────── 16/40 8.2s/it 2:21<3:17
+[K       6/15         0G       2.41      2.836      2.181         33        640: 42% ━━━━━─────── 17/40 8.2s/it 2:29<3:09
+[K       6/15         0G      2.418      2.832      2.187         78        640: 45% ━━━━━─────── 18/40 8.1s/it 2:37<2:59
+[K       6/15         0G      2.415      2.835      2.187         66        640: 47% ━━━━━╸────── 19/40 8.1s/it 2:45<2:51
+[K       6/15         0G       2.41      2.832      2.186         51        640: 50% ━━━━━━────── 20/40 8.1s/it 2:53<2:43
+[K       6/15         0G        2.4      2.824      2.188         45        640: 52% ━━━━━━────── 21/40 8.3s/it 3:02<2:38
+[K       6/15         0G      2.404      2.825      2.193         62        640: 55% ━━━━━━╸───── 22/40 8.3s/it 3:11<2:30
+[K       6/15         0G      2.408      2.822      2.198         39        640: 57% ━━━━━━╸───── 23/40 8.3s/it 3:19<2:21
+[K       6/15         0G      2.404      2.815      2.198         44        640: 60% ━━━━━━━───── 24/40 8.2s/it 3:27<2:10
+[K       6/15         0G        2.4      2.806      2.196         55        640: 62% ━━━━━━━───── 25/40 8.2s/it 3:35<2:02
+[K       6/15         0G      2.399      2.806      2.201         50        640: 65% ━━━━━━━╸──── 26/40 8.2s/it 3:43<1:55
+[K       6/15         0G        2.4      2.795      2.203         62        640: 67% ━━━━━━━━──── 27/40 8.3s/it 3:52<1:48
+[K       6/15         0G      2.387      2.797      2.197         32        640: 70% ━━━━━━━━──── 28/40 8.4s/it 4:00<1:41
+[K       6/15         0G      2.384      2.792      2.195         94        640: 72% ━━━━━━━━╸─── 29/40 8.4s/it 4:09<1:32
+[K       6/15         0G      2.372      2.784      2.193         40        640: 75% ━━━━━━━━━─── 30/40 8.4s/it 4:17<1:24
+[K       6/15         0G      2.377      2.781      2.192         83        640: 77% ━━━━━━━━━─── 31/40 8.4s/it 4:26<1:16
+[K       6/15         0G      2.374      2.782      2.193         42        640: 80% ━━━━━━━━━╸── 32/40 8.3s/it 4:33<1:06
+[K       6/15         0G      2.376      2.784      2.195         87        640: 82% ━━━━━━━━━╸── 33/40 8.4s/it 4:42<58.5s
+[K       6/15         0G      2.378      2.783      2.201         48        640: 85% ━━━━━━━━━━── 34/40 8.4s/it 4:50<50.4s
+[K       6/15         0G      2.386      2.786      2.203         62        640: 87% ━━━━━━━━━━── 35/40 8.4s/it 4:59<41.9s
+[K       6/15         0G      2.381      2.786      2.204         41        640: 90% ━━━━━━━━━━╸─ 36/40 8.2s/it 5:07<33.0s
+[K       6/15         0G      2.382      2.786      2.199         69        640: 92% ━━━━━━━━━━━─ 37/40 8.1s/it 5:15<24.4s
+[K       6/15         0G      2.378      2.782      2.197         56        640: 95% ━━━━━━━━━━━─ 38/40 8.1s/it 5:23<16.2s
+[K       6/15         0G      2.374      2.781      2.198          7        640: 97% ━━━━━━━━━━━╸ 39/40 3.2s/it 5:24<3.2s
+[K       6/15         0G      2.374      2.781      2.198          7        640: 100% ━━━━━━━━━━━━ 40/40 8.1s/it 5:24
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 15.1s/it 4.5s<1:01
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.5s/it 8.8s<25.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.6s/it 14.9s<15.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.3s/it 19.4s<6.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.1s/it 20.3s
+                   all        135        443      0.633      0.157      0.146     0.0467
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       7/15         0G      2.434      2.798      2.221         66        640: 0% ──────────── 0/40  8.8s
+[K       7/15         0G      2.338      2.577      2.162         59        640: 2% ──────────── 1/40 27.4s/it 17.0s<17:49
+[K       7/15         0G      2.411      2.608      2.234         53        640: 5% ╸─────────── 2/40 16.0s/it 25.2s<10:10
+[K       7/15         0G      2.409      2.617      2.228         69        640: 7% ╸─────────── 3/40 13.0s/it 34.2s<8:00
+[K       7/15         0G      2.367      2.694       2.22         29        640: 10% ━─────────── 4/40 11.4s/it 43.1s<6:51
+[K       7/15         0G      2.377        2.7      2.213         96        640: 12% ━─────────── 5/40 10.4s/it 51.6s<6:03
+[K       7/15         0G      2.426      2.723      2.223         66        640: 15% ━╸────────── 6/40 10.1s/it 1:01<5:42
+[K       7/15         0G      2.427      2.743      2.236         51        640: 17% ━━────────── 7/40 9.6s/it 1:10<5:16
+[K       7/15         0G      2.427      2.758      2.252         63        640: 20% ━━────────── 8/40 9.2s/it 1:18<4:54
+[K       7/15         0G      2.415      2.753      2.253         44        640: 22% ━━╸───────── 9/40 9.1s/it 1:27<4:43
+[K       7/15         0G      2.406      2.749      2.244         61        640: 25% ━━━───────── 10/40 9.1s/it 1:36<4:32
+[K       7/15         0G      2.395      2.715      2.224         70        640: 27% ━━━───────── 11/40 8.9s/it 1:44<4:17
+[K       7/15         0G      2.389      2.719      2.217         61        640: 30% ━━━╸──────── 12/40 8.5s/it 1:52<3:58
+[K       7/15         0G      2.384      2.708      2.204         56        640: 32% ━━━╸──────── 13/40 8.5s/it 2:01<3:51
+[K       7/15         0G      2.381       2.71      2.201         56        640: 35% ━━━━──────── 14/40 8.8s/it 2:10<3:48
+[K       7/15         0G      2.384      2.705      2.197         72        640: 37% ━━━━──────── 15/40 8.8s/it 2:19<3:40
+[K       7/15         0G      2.369       2.73      2.182         31        640: 40% ━━━━╸─────── 16/40 8.8s/it 2:28<3:31
+[K       7/15         0G      2.381      2.741      2.185        104        640: 42% ━━━━━─────── 17/40 8.7s/it 2:36<3:20
+[K       7/15         0G      2.361      2.744      2.179         36        640: 45% ━━━━━─────── 18/40 8.5s/it 2:44<3:07
+[K       7/15         0G      2.353      2.742      2.176         72        640: 47% ━━━━━╸────── 19/40 8.6s/it 2:53<3:00
+[K       7/15         0G      2.361      2.727      2.171         83        640: 50% ━━━━━━────── 20/40 8.6s/it 3:02<2:52
+[K       7/15         0G      2.352      2.732      2.167         49        640: 52% ━━━━━━────── 21/40 8.7s/it 3:11<2:46
+[K       7/15         0G      2.331      2.715      2.155         40        640: 55% ━━━━━━╸───── 22/40 8.6s/it 3:19<2:34
+[K       7/15         0G      2.328      2.707      2.154         55        640: 57% ━━━━━━╸───── 23/40 8.4s/it 3:27<2:23
+[K       7/15         0G      2.328      2.701      2.157         46        640: 60% ━━━━━━━───── 24/40 8.4s/it 3:35<2:14
+[K       7/15         0G      2.324      2.696       2.15         85        640: 62% ━━━━━━━───── 25/40 8.4s/it 3:44<2:06
+[K       7/15         0G      2.325      2.695      2.152         41        640: 65% ━━━━━━━╸──── 26/40 8.4s/it 3:52<1:57
+[K       7/15         0G      2.318      2.696      2.152         48        640: 67% ━━━━━━━━──── 27/40 8.3s/it 4:00<1:48
+[K       7/15         0G      2.319      2.687      2.147         96        640: 70% ━━━━━━━━──── 28/40 8.5s/it 4:09<1:42
+[K       7/15         0G      2.313      2.679      2.147         48        640: 72% ━━━━━━━━╸─── 29/40 8.6s/it 4:18<1:35
+[K       7/15         0G      2.316      2.684       2.15         56        640: 75% ━━━━━━━━━─── 30/40 8.6s/it 4:27<1:26
+[K       7/15         0G      2.311       2.69      2.149         73        640: 77% ━━━━━━━━━─── 31/40 8.5s/it 4:35<1:16
+[K       7/15         0G      2.316      2.689      2.153         58        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:43<1:08
+[K       7/15         0G      2.323      2.695       2.16         60        640: 82% ━━━━━━━━━╸── 33/40 8.4s/it 4:52<59.1s
+[K       7/15         0G      2.323      2.692      2.163         47        640: 85% ━━━━━━━━━━── 34/40 8.3s/it 5:00<49.6s
+[K       7/15         0G      2.323      2.691      2.161         60        640: 87% ━━━━━━━━━━── 35/40 8.2s/it 5:08<41.2s
+[K       7/15         0G      2.322      2.689      2.159         59        640: 90% ━━━━━━━━━━╸─ 36/40 8.3s/it 5:16<33.1s
+[K       7/15         0G      2.318      2.691      2.161         45        640: 92% ━━━━━━━━━━━─ 37/40 8.2s/it 5:24<24.7s
+[K       7/15         0G      2.319      2.695      2.165         39        640: 95% ━━━━━━━━━━━─ 38/40 8.3s/it 5:33<16.6s
+[K       7/15         0G      2.318      2.687      2.165         17        640: 97% ━━━━━━━━━━━╸ 39/40 3.7s/it 5:34<3.7s
+[K       7/15         0G      2.318      2.687      2.165         17        640: 100% ━━━━━━━━━━━━ 40/40 8.4s/it 5:34
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 17.0s/it 5.1s<1:08
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 9.1s/it 9.5s<27.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 8.1s/it 15.8s<16.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.6s/it 20.4s<6.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.3s/it 21.3s
+                   all        135        443      0.213      0.167     0.0783     0.0187
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       8/15         0G      1.954      2.456      2.158         26        640: 0% ──────────── 0/40  8.6s
+[K       8/15         0G       2.13      2.605      2.133        109        640: 2% ──────────── 1/40 27.7s/it 16.9s<17:59
+[K       8/15         0G      2.248      2.633      2.106         59        640: 5% ╸─────────── 2/40 15.6s/it 24.6s<9:52
+[K       8/15         0G      2.232      2.601      2.108         57        640: 7% ╸─────────── 3/40 12.4s/it 33.1s<7:40
+[K       8/15         0G      2.239      2.562      2.106         67        640: 10% ━─────────── 4/40 10.8s/it 41.3s<6:28
+[K       8/15         0G      2.246      2.572      2.133         82        640: 12% ━─────────── 5/40 9.8s/it 49.4s<5:44
+[K       8/15         0G      2.231      2.574      2.137         42        640: 15% ━╸────────── 6/40 9.4s/it 57.8s<5:18
+[K       8/15         0G      2.257      2.565      2.134         78        640: 17% ━━────────── 7/40 9.1s/it 1:06<5:00
+[K       8/15         0G      2.303      2.584      2.159         85        640: 20% ━━────────── 8/40 8.7s/it 1:14<4:40
+[K       8/15         0G       2.29      2.572      2.152         52        640: 22% ━━╸───────── 9/40 8.5s/it 1:22<4:24
+[K       8/15         0G       2.29      2.585      2.155         68        640: 25% ━━━───────── 10/40 8.3s/it 1:30<4:10
+[K       8/15         0G      2.266       2.59      2.147         48        640: 27% ━━━───────── 11/40 8.2s/it 1:38<3:58
+[K       8/15         0G      2.272      2.594      2.156         54        640: 30% ━━━╸──────── 12/40 8.2s/it 1:46<3:49
+[K       8/15         0G      2.255      2.573      2.144         69        640: 32% ━━━╸──────── 13/40 8.1s/it 1:54<3:38
+[K       8/15         0G      2.247       2.56      2.135         68        640: 35% ━━━━──────── 14/40 8.0s/it 2:02<3:28
+[K       8/15         0G       2.25      2.571      2.143         37        640: 37% ━━━━──────── 15/40 8.1s/it 2:10<3:23
+[K       8/15         0G       2.25      2.561      2.139        103        640: 40% ━━━━╸─────── 16/40 8.2s/it 2:19<3:17
+[K       8/15         0G      2.257       2.55       2.14         91        640: 42% ━━━━━─────── 17/40 8.4s/it 2:28<3:14
+[K       8/15         0G       2.26      2.547      2.139         56        640: 45% ━━━━━─────── 18/40 8.4s/it 2:36<3:04
+[K       8/15         0G      2.266      2.561      2.143         45        640: 47% ━━━━━╸────── 19/40 8.4s/it 2:45<2:57
+[K       8/15         0G      2.256      2.546      2.138         55        640: 50% ━━━━━━────── 20/40 8.6s/it 2:54<2:53
+[K       8/15         0G      2.257      2.549      2.135         81        640: 52% ━━━━━━────── 21/40 8.6s/it 3:02<2:43
+[K       8/15         0G      2.264      2.548      2.132         67        640: 55% ━━━━━━╸───── 22/40 8.5s/it 3:11<2:34
+[K       8/15         0G      2.269      2.549      2.133         76        640: 57% ━━━━━━╸───── 23/40 8.4s/it 3:19<2:22
+[K       8/15         0G       2.27      2.549       2.13         64        640: 60% ━━━━━━━───── 24/40 8.3s/it 3:27<2:13
+[K       8/15         0G      2.264      2.532      2.124         58        640: 62% ━━━━━━━───── 25/40 8.3s/it 3:35<2:04
+[K       8/15         0G      2.269      2.522       2.12         57        640: 65% ━━━━━━━╸──── 26/40 8.3s/it 3:43<1:56
+[K       8/15         0G      2.284      2.545      2.128        104        640: 67% ━━━━━━━━──── 27/40 8.3s/it 3:52<1:47
+[K       8/15         0G      2.264      2.554      2.125         23        640: 70% ━━━━━━━━──── 28/40 8.3s/it 4:00<1:39
+[K       8/15         0G      2.265      2.552       2.12         51        640: 72% ━━━━━━━━╸─── 29/40 8.3s/it 4:08<1:32
+[K       8/15         0G      2.254      2.544      2.114         41        640: 75% ━━━━━━━━━─── 30/40 8.1s/it 4:16<1:21
+[K       8/15         0G      2.249      2.552      2.114         29        640: 77% ━━━━━━━━━─── 31/40 8.1s/it 4:24<1:13
+[K       8/15         0G      2.245      2.567      2.117         20        640: 80% ━━━━━━━━━╸── 32/40 8.0s/it 4:32<1:04
+[K       8/15         0G       2.25      2.571      2.116         50        640: 82% ━━━━━━━━━╸── 33/40 8.0s/it 4:40<55.7s
+[K       8/15         0G      2.231      2.566      2.106         18        640: 85% ━━━━━━━━━━── 34/40 8.0s/it 4:48<48.1s
+[K       8/15         0G      2.233      2.574      2.103         48        640: 87% ━━━━━━━━━━── 35/40 8.1s/it 4:56<40.6s
+[K       8/15         0G      2.242      2.579      2.106         92        640: 90% ━━━━━━━━━━╸─ 36/40 8.1s/it 5:04<32.3s
+[K       8/15         0G      2.243      2.573      2.105         55        640: 92% ━━━━━━━━━━━─ 37/40 8.1s/it 5:13<24.4s
+[K       8/15         0G      2.246       2.57      2.108         50        640: 95% ━━━━━━━━━━━─ 38/40 8.2s/it 5:21<16.4s
+[K       8/15         0G      2.238      2.559      2.111          4        640: 97% ━━━━━━━━━━━╸ 39/40 3.5s/it 5:22<3.5s
+[K       8/15         0G      2.238      2.559      2.111          4        640: 100% ━━━━━━━━━━━━ 40/40 8.1s/it 5:22
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 14.7s/it 4.4s<58.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.1s/it 8.4s<24.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.1s/it 13.9s<14.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 5.9s/it 18.0s<5.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.8s/it 18.9s
+                   all        135        443      0.602      0.185      0.107     0.0422
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K       9/15         0G      2.561      2.688      2.172         69        640: 0% ──────────── 0/40  8.1s
+[K       9/15         0G      2.452      2.704      2.127         86        640: 2% ──────────── 1/40 29.5s/it 17.0s<19:09
+[K       9/15         0G      2.325      2.516      2.093         31        640: 5% ╸─────────── 2/40 16.2s/it 24.9s<10:17
+[K       9/15         0G      2.309      2.602      2.087         40        640: 7% ╸─────────── 3/40 12.2s/it 32.6s<7:30
+[K       9/15         0G      2.303      2.578      2.084         64        640: 10% ━─────────── 4/40 10.6s/it 40.8s<6:23
+[K       9/15         0G      2.305      2.559      2.075        107        640: 12% ━─────────── 5/40 9.7s/it 48.9s<5:41
+[K       9/15         0G      2.294      2.558      2.063         72        640: 15% ━╸────────── 6/40 9.1s/it 56.8s<5:09
+[K       9/15         0G      2.294      2.587       2.09         40        640: 17% ━━────────── 7/40 8.8s/it 1:05<4:49
+[K       9/15         0G      2.319       2.62      2.086         73        640: 20% ━━────────── 8/40 8.7s/it 1:14<4:40
+[K       9/15         0G      2.334      2.618      2.088         84        640: 22% ━━╸───────── 9/40 8.5s/it 1:22<4:25
+[K       9/15         0G      2.345      2.592      2.095         65        640: 25% ━━━───────── 10/40 8.3s/it 1:29<4:09
+[K       9/15         0G      2.325      2.566      2.085         53        640: 27% ━━━───────── 11/40 8.3s/it 1:38<3:59
+[K       9/15         0G      2.326      2.563      2.078         55        640: 30% ━━━╸──────── 12/40 8.3s/it 1:46<3:54
+[K       9/15         0G      2.338      2.572      2.084         84        640: 32% ━━━╸──────── 13/40 8.3s/it 1:55<3:45
+[K       9/15         0G      2.336      2.559      2.081         57        640: 35% ━━━━──────── 14/40 8.4s/it 2:03<3:38
+[K       9/15         0G      2.328      2.546      2.072         67        640: 37% ━━━━──────── 15/40 8.2s/it 2:11<3:26
+[K       9/15         0G      2.333      2.532      2.066         82        640: 40% ━━━━╸─────── 16/40 8.3s/it 2:19<3:19
+[K       9/15         0G      2.341      2.536      2.081         59        640: 42% ━━━━━─────── 17/40 8.2s/it 2:27<3:09
+[K       9/15         0G      2.334      2.529      2.075         53        640: 45% ━━━━━─────── 18/40 8.3s/it 2:36<3:02
+[K       9/15         0G      2.322      2.518      2.066         40        640: 47% ━━━━━╸────── 19/40 8.2s/it 2:44<2:52
+[K       9/15         0G      2.319      2.505      2.055         80        640: 50% ━━━━━━────── 20/40 8.2s/it 2:52<2:44
+[K       9/15         0G      2.314      2.493      2.052         54        640: 52% ━━━━━━────── 21/40 8.2s/it 3:00<2:36
+[K       9/15         0G      2.311      2.486      2.045         84        640: 55% ━━━━━━╸───── 22/40 8.2s/it 3:08<2:28
+[K       9/15         0G      2.304      2.494      2.046         58        640: 57% ━━━━━━╸───── 23/40 8.3s/it 3:17<2:21
+[K       9/15         0G      2.316      2.495      2.052         83        640: 60% ━━━━━━━───── 24/40 8.3s/it 3:25<2:14
+[K       9/15         0G      2.305      2.517      2.049         27        640: 62% ━━━━━━━───── 25/40 8.3s/it 3:34<2:05
+[K       9/15         0G      2.292      2.511      2.044         39        640: 65% ━━━━━━━╸──── 26/40 8.3s/it 3:42<1:56
+[K       9/15         0G      2.285      2.513       2.04         82        640: 67% ━━━━━━━━──── 27/40 8.2s/it 3:50<1:46
+[K       9/15         0G      2.279      2.499      2.034         41        640: 70% ━━━━━━━━──── 28/40 8.3s/it 3:58<1:39
+[K       9/15         0G      2.283      2.498      2.036         67        640: 72% ━━━━━━━━╸─── 29/40 8.3s/it 4:07<1:31
+[K       9/15         0G      2.289      2.499      2.038         37        640: 75% ━━━━━━━━━─── 30/40 8.6s/it 4:16<1:26
+[K       9/15         0G       2.29      2.502      2.044         29        640: 77% ━━━━━━━━━─── 31/40 8.5s/it 4:24<1:17
+[K       9/15         0G      2.284      2.513      2.045         28        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:33<1:08
+[K       9/15         0G      2.281      2.511      2.046         45        640: 82% ━━━━━━━━━╸── 33/40 8.5s/it 4:41<59.6s
+[K       9/15         0G      2.262      2.506      2.036         23        640: 85% ━━━━━━━━━━── 34/40 8.6s/it 4:50<51.3s
+[K       9/15         0G      2.258      2.511      2.036         64        640: 87% ━━━━━━━━━━── 35/40 8.4s/it 4:58<42.2s
+[K       9/15         0G      2.251      2.508      2.038         43        640: 90% ━━━━━━━━━━╸─ 36/40 8.4s/it 5:06<33.5s
+[K       9/15         0G      2.256      2.528       2.04         75        640: 92% ━━━━━━━━━━━─ 37/40 8.5s/it 5:15<25.4s
+[K       9/15         0G       2.26      2.532      2.043         65        640: 95% ━━━━━━━━━━━─ 38/40 8.5s/it 5:24<17.0s
+[K       9/15         0G      2.262      2.547      2.044         30        640: 97% ━━━━━━━━━━━╸ 39/40 3.8s/it 5:25<3.8s
+[K       9/15         0G      2.262      2.547      2.044         30        640: 100% ━━━━━━━━━━━━ 40/40 8.1s/it 5:25
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 14.3s/it 4.3s<57.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 9.1s/it 9.2s<27.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 8.0s/it 15.4s<16.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.4s/it 19.9s<6.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.1s/it 20.7s
+                   all        135        443      0.702      0.165      0.184     0.0882
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      10/15         0G      2.405      2.626      2.225         54        640: 0% ──────────── 0/40  8.5s
+[K      10/15         0G      2.198      2.482      2.129         52        640: 2% ──────────── 1/40 27.8s/it 16.8s<18:05
+[K      10/15         0G      2.198      2.508      2.145         84        640: 5% ╸─────────── 2/40 16.8s/it 25.6s<10:40
+[K      10/15         0G      2.267      2.619      2.191         47        640: 7% ╸─────────── 3/40 13.2s/it 34.4s<8:10
+[K      10/15         0G       2.24      2.551      2.145         55        640: 10% ━─────────── 4/40 11.4s/it 42.9s<6:49
+[K      10/15         0G       2.22      2.503      2.107         83        640: 12% ━─────────── 5/40 10.7s/it 52.4s<6:15
+[K      10/15         0G      2.201      2.524      2.088         59        640: 15% ━╸────────── 6/40 10.2s/it 1:02<5:46
+[K      10/15         0G      2.178      2.514      2.073         42        640: 17% ━━────────── 7/40 9.6s/it 1:10<5:18
+[K      10/15         0G       2.22      2.543      2.094         85        640: 20% ━━────────── 8/40 9.4s/it 1:19<5:00
+[K      10/15         0G      2.235       2.56      2.093         78        640: 22% ━━╸───────── 9/40 9.1s/it 1:28<4:43
+[K      10/15         0G      2.238      2.553      2.092         72        640: 25% ━━━───────── 10/40 9.0s/it 1:36<4:30
+[K      10/15         0G      2.254      2.557      2.099         68        640: 27% ━━━───────── 11/40 8.9s/it 1:45<4:17
+[K      10/15         0G      2.268      2.554      2.103         64        640: 30% ━━━╸──────── 12/40 8.7s/it 1:53<4:03
+[K      10/15         0G      2.255       2.54        2.1         37        640: 32% ━━━╸──────── 13/40 8.6s/it 2:01<3:51
+[K      10/15         0G      2.259      2.548      2.091         57        640: 35% ━━━━──────── 14/40 8.3s/it 2:09<3:36
+[K      10/15         0G      2.262       2.55      2.101         60        640: 37% ━━━━──────── 15/40 8.4s/it 2:18<3:30
+[K      10/15         0G      2.263      2.542      2.096         68        640: 40% ━━━━╸─────── 16/40 8.5s/it 2:26<3:24
+[K      10/15         0G      2.266      2.534      2.091         63        640: 42% ━━━━━─────── 17/40 8.5s/it 2:35<3:16
+[K      10/15         0G      2.263      2.524      2.081         58        640: 45% ━━━━━─────── 18/40 8.5s/it 2:44<3:08
+[K      10/15         0G      2.252      2.515      2.073         46        640: 47% ━━━━━╸────── 19/40 8.8s/it 2:53<3:04
+[K      10/15         0G      2.242      2.509      2.073         28        640: 50% ━━━━━━────── 20/40 8.7s/it 3:02<2:54
+[K      10/15         0G      2.243      2.508      2.074         65        640: 52% ━━━━━━────── 21/40 8.7s/it 3:10<2:45
+[K      10/15         0G      2.243      2.501       2.07         75        640: 55% ━━━━━━╸───── 22/40 8.6s/it 3:19<2:35
+[K      10/15         0G      2.241      2.496      2.067         86        640: 57% ━━━━━━╸───── 23/40 8.7s/it 3:28<2:28
+[K      10/15         0G      2.238      2.491      2.065         92        640: 60% ━━━━━━━───── 24/40 8.6s/it 3:36<2:18
+[K      10/15         0G      2.235      2.496      2.056         29        640: 62% ━━━━━━━───── 25/40 8.5s/it 3:44<2:07
+[K      10/15         0G      2.237      2.489      2.058         55        640: 65% ━━━━━━━╸──── 26/40 8.6s/it 3:53<2:00
+[K      10/15         0G      2.242      2.493       2.06         50        640: 67% ━━━━━━━━──── 27/40 8.5s/it 4:01<1:50
+[K      10/15         0G      2.245      2.487      2.058        116        640: 70% ━━━━━━━━──── 28/40 8.5s/it 4:10<1:42
+[K      10/15         0G      2.238      2.487      2.057         43        640: 72% ━━━━━━━━╸─── 29/40 8.4s/it 4:18<1:33
+[K      10/15         0G      2.236      2.494      2.065         36        640: 75% ━━━━━━━━━─── 30/40 8.5s/it 4:27<1:25
+[K      10/15         0G      2.233      2.492      2.065         41        640: 77% ━━━━━━━━━─── 31/40 8.5s/it 4:35<1:17
+[K      10/15         0G      2.237      2.488      2.068         46        640: 80% ━━━━━━━━━╸── 32/40 8.5s/it 4:44<1:08
+[K      10/15         0G      2.235      2.483      2.064         58        640: 82% ━━━━━━━━━╸── 33/40 8.5s/it 4:52<59.7s
+[K      10/15         0G       2.24      2.484      2.067         64        640: 85% ━━━━━━━━━━── 34/40 8.6s/it 5:01<51.6s
+[K      10/15         0G      2.238      2.482      2.072         49        640: 87% ━━━━━━━━━━── 35/40 8.4s/it 5:09<42.2s
+[K      10/15         0G      2.238      2.486      2.074         45        640: 90% ━━━━━━━━━━╸─ 36/40 8.4s/it 5:17<33.5s
+[K      10/15         0G       2.23      2.488      2.071         55        640: 92% ━━━━━━━━━━━─ 37/40 8.4s/it 5:26<25.1s
+[K      10/15         0G      2.226      2.487      2.071         53        640: 95% ━━━━━━━━━━━─ 38/40 8.4s/it 5:34<16.9s
+[K      10/15         0G      2.229      2.522      2.085          5        640: 97% ━━━━━━━━━━━╸ 39/40 3.7s/it 5:36<3.7s
+[K      10/15         0G      2.229      2.522      2.085          5        640: 100% ━━━━━━━━━━━━ 40/40 8.4s/it 5:36
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 16.0s/it 4.8s<1:04
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.7s/it 9.0s<26.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.8s/it 15.2s<15.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.4s/it 19.7s<6.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.1s/it 20.7s
+                   all        135        443      0.329      0.299      0.259      0.134
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      11/15         0G      2.157      2.422      1.975         96        640: 0% ──────────── 0/40  8.8s
+[K      11/15         0G      2.238      2.569      2.121         70        640: 2% ──────────── 1/40 29.8s/it 17.7s<19:23
+[K      11/15         0G       2.17      2.491      2.043         48        640: 5% ╸─────────── 2/40 16.5s/it 25.8s<10:26
+[K      11/15         0G      2.184      2.522       2.06         76        640: 7% ╸─────────── 3/40 13.1s/it 34.6s<8:03
+[K      11/15         0G      2.161      2.449      2.051         40        640: 10% ━─────────── 4/40 11.4s/it 43.4s<6:52
+[K      11/15         0G      2.131      2.458      2.035         40        640: 12% ━─────────── 5/40 10.5s/it 52.2s<6:07
+[K      11/15         0G      2.102      2.483      2.035         37        640: 15% ━╸────────── 6/40 9.9s/it 1:01<5:38
+[K      11/15         0G      2.115      2.502       2.05         71        640: 17% ━━────────── 7/40 9.5s/it 1:10<5:15
+[K      11/15         0G      2.111      2.469      2.051         41        640: 20% ━━────────── 8/40 9.4s/it 1:19<5:02
+[K      11/15         0G      2.113       2.45      2.042         70        640: 22% ━━╸───────── 9/40 9.4s/it 1:28<4:50
+[K      11/15         0G      2.153      2.457      2.044         86        640: 25% ━━━───────── 10/40 9.3s/it 1:37<4:40
+[K      11/15         0G      2.149      2.436      2.051         49        640: 27% ━━━───────── 11/40 9.1s/it 1:46<4:24
+[K      11/15         0G      2.138      2.416      2.059         38        640: 30% ━━━╸──────── 12/40 8.8s/it 1:54<4:06
+[K      11/15         0G      2.146      2.428      2.067         80        640: 32% ━━━╸──────── 13/40 8.7s/it 2:03<3:55
+[K      11/15         0G      2.163      2.427      2.078         79        640: 35% ━━━━──────── 14/40 8.7s/it 2:12<3:47
+[K      11/15         0G      2.167      2.468      2.087         30        640: 37% ━━━━──────── 15/40 8.8s/it 2:20<3:40
+[K      11/15         0G      2.171      2.459      2.076         90        640: 40% ━━━━╸─────── 16/40 9.0s/it 2:30<3:36
+[K      11/15         0G       2.16      2.438      2.063         60        640: 42% ━━━━━─────── 17/40 9.0s/it 2:39<3:28
+[K      11/15         0G      2.157      2.436      2.063         58        640: 45% ━━━━━─────── 18/40 9.1s/it 2:48<3:19
+[K      11/15         0G      2.158       2.44      2.061         76        640: 47% ━━━━━╸────── 19/40 9.0s/it 2:57<3:10
+[K      11/15         0G      2.139      2.443      2.054         25        640: 50% ━━━━━━────── 20/40 9.1s/it 3:06<3:01
+[K      11/15         0G      2.154      2.443      2.054         97        640: 52% ━━━━━━────── 21/40 9.0s/it 3:15<2:50
+[K      11/15         0G      2.167      2.448      2.057         63        640: 55% ━━━━━━╸───── 22/40 8.8s/it 3:23<2:38
+[K      11/15         0G      2.167      2.447       2.05         32        640: 57% ━━━━━━╸───── 23/40 8.8s/it 3:32<2:30
+[K      11/15         0G      2.163      2.445      2.046         60        640: 60% ━━━━━━━───── 24/40 8.7s/it 3:41<2:19
+[K      11/15         0G      2.155      2.436      2.037         69        640: 62% ━━━━━━━───── 25/40 8.5s/it 3:49<2:08
+[K      11/15         0G       2.16      2.436      2.038         71        640: 65% ━━━━━━━╸──── 26/40 8.5s/it 3:57<1:59
+[K      11/15         0G      2.152      2.417       2.03         52        640: 67% ━━━━━━━━──── 27/40 8.5s/it 4:06<1:50
+[K      11/15         0G      2.154      2.415       2.03         74        640: 70% ━━━━━━━━──── 28/40 8.7s/it 4:15<1:44
+[K      11/15         0G      2.152      2.401      2.031         47        640: 72% ━━━━━━━━╸─── 29/40 8.4s/it 4:23<1:32
+[K      11/15         0G      2.136      2.403      2.025         23        640: 75% ━━━━━━━━━─── 30/40 8.4s/it 4:31<1:24
+[K      11/15         0G      2.136      2.408      2.024         63        640: 77% ━━━━━━━━━─── 31/40 8.4s/it 4:40<1:16
+[K      11/15         0G      2.135      2.409      2.026         57        640: 80% ━━━━━━━━━╸── 32/40 8.4s/it 4:48<1:07
+[K      11/15         0G      2.136      2.413      2.029         39        640: 82% ━━━━━━━━━╸── 33/40 8.6s/it 4:57<1:00
+[K      11/15         0G      2.134      2.411      2.027         58        640: 85% ━━━━━━━━━━── 34/40 8.4s/it 5:05<50.6s
+[K      11/15         0G      2.146      2.417       2.03         55        640: 87% ━━━━━━━━━━── 35/40 8.4s/it 5:14<42.2s
+[K      11/15         0G      2.149      2.415       2.03         80        640: 90% ━━━━━━━━━━╸─ 36/40 8.3s/it 5:22<33.2s
+[K      11/15         0G       2.15      2.408      2.023         77        640: 92% ━━━━━━━━━━━─ 37/40 8.2s/it 5:30<24.5s
+[K      11/15         0G      2.149      2.407      2.024         43        640: 95% ━━━━━━━━━━━─ 38/40 8.3s/it 5:38<16.5s
+[K      11/15         0G      2.136      2.417      2.027          3        640: 97% ━━━━━━━━━━━╸ 39/40 3.4s/it 5:39<3.4s
+[K      11/15         0G      2.136      2.417      2.027          3        640: 100% ━━━━━━━━━━━━ 40/40 8.5s/it 5:39
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 14.3s/it 4.3s<57.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 7.9s/it 8.2s<23.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.0s/it 13.8s<14.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 5.8s/it 18.0s<5.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.7s/it 18.7s
+                   all        135        443      0.425      0.283      0.292       0.14
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      12/15         0G          2      2.188      1.944         65        640: 0% ──────────── 0/40  8.2s
+[K      12/15         0G          2      2.248      1.898         64        640: 2% ──────────── 1/40 27.4s/it 16.4s<17:47
+[K      12/15         0G      1.996       2.25      1.912         41        640: 5% ╸─────────── 2/40 15.4s/it 24.0s<9:44
+[K      12/15         0G      2.071      2.452      2.005         27        640: 7% ╸─────────── 3/40 12.1s/it 32.0s<7:26
+[K      12/15         0G      1.983      2.353      1.939         40        640: 10% ━─────────── 4/40 10.3s/it 39.8s<6:12
+[K      12/15         0G       2.02      2.359      1.948         42        640: 12% ━─────────── 5/40 9.4s/it 47.5s<5:28
+[K      12/15         0G      2.014      2.357      1.958         34        640: 15% ━╸────────── 6/40 8.9s/it 55.3s<5:01
+[K      12/15         0G      2.054      2.383      1.966         97        640: 17% ━━────────── 7/40 8.7s/it 1:04<4:47
+[K      12/15         0G      2.077      2.376       1.97         72        640: 20% ━━────────── 8/40 8.5s/it 1:12<4:33
+[K      12/15         0G       2.08      2.377      1.974         60        640: 22% ━━╸───────── 9/40 8.5s/it 1:20<4:25
+[K      12/15         0G      2.035      2.401       1.96         16        640: 25% ━━━───────── 10/40 8.3s/it 1:28<4:10
+[K      12/15         0G      2.054        2.4       1.96         41        640: 27% ━━━───────── 11/40 8.3s/it 1:36<4:00
+[K      12/15         0G      2.045      2.395      1.958         58        640: 30% ━━━╸──────── 12/40 8.2s/it 1:44<3:50
+[K      12/15         0G      2.044      2.381      1.961         39        640: 32% ━━━╸──────── 13/40 8.5s/it 1:54<3:49
+[K      12/15         0G      2.052      2.367      1.964         76        640: 35% ━━━━──────── 14/40 8.5s/it 2:02<3:42
+[K      12/15         0G      2.067      2.371      1.968        101        640: 37% ━━━━──────── 15/40 8.5s/it 2:11<3:32
+[K      12/15         0G      2.082      2.381      1.979         89        640: 40% ━━━━╸─────── 16/40 8.6s/it 2:19<3:25
+[K      12/15         0G      2.075      2.363      1.974         52        640: 42% ━━━━━─────── 17/40 8.5s/it 2:28<3:16
+[K      12/15         0G       2.09      2.364      1.991         56        640: 45% ━━━━━─────── 18/40 8.4s/it 2:36<3:06
+[K      12/15         0G      2.087      2.364      1.994         38        640: 47% ━━━━━╸────── 19/40 8.4s/it 2:45<2:57
+[K      12/15         0G      2.078      2.362      1.998         35        640: 50% ━━━━━━────── 20/40 8.7s/it 2:54<2:54
+[K      12/15         0G      2.096      2.359      1.994        117        640: 52% ━━━━━━────── 21/40 8.8s/it 3:03<2:47
+[K      12/15         0G      2.101      2.366      1.999         70        640: 55% ━━━━━━╸───── 22/40 8.9s/it 3:12<2:41
+[K      12/15         0G      2.112      2.361          2        132        640: 57% ━━━━━━╸───── 23/40 9.0s/it 3:21<2:34
+[K      12/15         0G      2.103      2.352      1.997         36        640: 60% ━━━━━━━───── 24/40 8.8s/it 3:30<2:21
+[K      12/15         0G      2.082       2.34      1.994         15        640: 62% ━━━━━━━───── 25/40 8.7s/it 3:38<2:10
+[K      12/15         0G      2.099       2.35      2.003         52        640: 65% ━━━━━━━╸──── 26/40 8.6s/it 3:47<2:01
+[K      12/15         0G        2.1      2.343      2.005         63        640: 67% ━━━━━━━━──── 27/40 8.7s/it 3:56<1:54
+[K      12/15         0G      2.111      2.362      2.008         83        640: 70% ━━━━━━━━──── 28/40 8.9s/it 4:05<1:46
+[K      12/15         0G      2.112       2.36      2.006         47        640: 72% ━━━━━━━━╸─── 29/40 8.8s/it 4:14<1:37
+[K      12/15         0G      2.115      2.362      2.011         82        640: 75% ━━━━━━━━━─── 30/40 8.7s/it 4:22<1:27
+[K      12/15         0G      2.122      2.356      2.012         83        640: 77% ━━━━━━━━━─── 31/40 8.7s/it 4:31<1:18
+[K      12/15         0G      2.129      2.358      2.015         72        640: 80% ━━━━━━━━━╸── 32/40 8.7s/it 4:39<1:09
+[K      12/15         0G      2.135      2.365      2.015         71        640: 82% ━━━━━━━━━╸── 33/40 8.6s/it 4:48<1:00
+[K      12/15         0G       2.13      2.367      2.014         44        640: 85% ━━━━━━━━━━── 34/40 8.6s/it 4:56<51.6s
+[K      12/15         0G      2.133      2.361      2.012         71        640: 87% ━━━━━━━━━━── 35/40 8.7s/it 5:05<43.4s
+[K      12/15         0G      2.133      2.363      2.013         41        640: 90% ━━━━━━━━━━╸─ 36/40 8.5s/it 5:13<34.1s
+[K      12/15         0G      2.136      2.363      2.014         47        640: 92% ━━━━━━━━━━━─ 37/40 8.5s/it 5:22<25.6s
+[K      12/15         0G      2.131      2.366      2.014         49        640: 95% ━━━━━━━━━━━─ 38/40 8.7s/it 5:31<17.4s
+[K      12/15         0G      2.143      2.381      2.035          8        640: 97% ━━━━━━━━━━━╸ 39/40 4.1s/it 5:33<4.1s
+[K      12/15         0G      2.143      2.381      2.035          8        640: 100% ━━━━━━━━━━━━ 40/40 8.3s/it 5:33
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 16.1s/it 4.8s<1:04
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.6s/it 8.9s<25.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.5s/it 14.7s<15.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.1s/it 18.9s<6.1s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.9s/it 19.7s
+                   all        135        443       0.48      0.268        0.3      0.162
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      13/15         0G      2.154      2.492      1.982         32        640: 0% ──────────── 0/40  8.3s
+[K      13/15         0G      2.278      2.481      2.032         68        640: 2% ──────────── 1/40 28.4s/it 16.8s<18:29
+[K      13/15         0G      2.202      2.435      2.065         38        640: 5% ╸─────────── 2/40 17.2s/it 25.7s<10:53
+[K      13/15         0G      2.144      2.349      2.004         47        640: 7% ╸─────────── 3/40 13.1s/it 34.2s<8:06
+[K      13/15         0G      2.142      2.329      2.014         34        640: 10% ━─────────── 4/40 11.3s/it 42.7s<6:46
+[K      13/15         0G      2.139      2.352      2.018         43        640: 12% ━─────────── 5/40 10.3s/it 51.3s<6:01
+[K      13/15         0G      2.136      2.327      2.009         70        640: 15% ━╸────────── 6/40 9.6s/it 59.6s<5:27
+[K      13/15         0G      2.148       2.33       2.02         72        640: 17% ━━────────── 7/40 9.4s/it 1:08<5:09
+[K      13/15         0G      2.141      2.334      2.017         38        640: 20% ━━────────── 8/40 8.9s/it 1:16<4:44
+[K      13/15         0G      2.106       2.32      2.014         35        640: 22% ━━╸───────── 9/40 8.8s/it 1:25<4:32
+[K      13/15         0G      2.107      2.292      2.002         71        640: 25% ━━━───────── 10/40 8.9s/it 1:34<4:27
+[K      13/15         0G      2.109      2.291      2.002         75        640: 27% ━━━───────── 11/40 8.8s/it 1:43<4:16
+[K      13/15         0G      2.123      2.308       2.01        103        640: 30% ━━━╸──────── 12/40 8.8s/it 1:52<4:08
+[K      13/15         0G      2.138      2.324      2.018         64        640: 32% ━━━╸──────── 13/40 8.8s/it 2:00<3:57
+[K      13/15         0G      2.133      2.327      2.013         58        640: 35% ━━━━──────── 14/40 8.7s/it 2:09<3:45
+[K      13/15         0G      2.144      2.324      2.019         74        640: 37% ━━━━──────── 15/40 8.5s/it 2:17<3:33
+[K      13/15         0G      2.157      2.315      2.011         65        640: 40% ━━━━╸─────── 16/40 8.5s/it 2:25<3:24
+[K      13/15         0G      2.169      2.338      2.017         79        640: 42% ━━━━━─────── 17/40 8.9s/it 2:35<3:24
+[K      13/15         0G      2.154      2.325      2.015         53        640: 45% ━━━━━─────── 18/40 9.2s/it 2:45<3:22
+[K      13/15         0G      2.172       2.33      2.017        140        640: 47% ━━━━━╸────── 19/40 9.1s/it 2:54<3:12
+[K      13/15         0G      2.161      2.312      2.003         56        640: 50% ━━━━━━────── 20/40 9.0s/it 3:03<3:00
+[K      13/15         0G      2.153      2.319      2.004         33        640: 52% ━━━━━━────── 21/40 9.1s/it 3:12<2:53
+[K      13/15         0G      2.149       2.32      2.003         78        640: 55% ━━━━━━╸───── 22/40 9.1s/it 3:21<2:44
+[K      13/15         0G      2.154      2.331      2.012         24        640: 57% ━━━━━━╸───── 23/40 9.0s/it 3:30<2:33
+[K      13/15         0G      2.145      2.325      2.004         55        640: 60% ━━━━━━━───── 24/40 8.9s/it 3:39<2:23
+[K      13/15         0G       2.15      2.323      2.003         62        640: 62% ━━━━━━━───── 25/40 8.8s/it 3:47<2:12
+[K      13/15         0G      2.163      2.322      2.002         54        640: 65% ━━━━━━━╸──── 26/40 8.7s/it 3:56<2:02
+[K      13/15         0G      2.167      2.328      2.005         50        640: 67% ━━━━━━━━──── 27/40 8.7s/it 4:05<1:54
+[K      13/15         0G      2.173      2.337      2.009         51        640: 70% ━━━━━━━━──── 28/40 8.8s/it 4:14<1:46
+[K      13/15         0G      2.172      2.337      2.009         45        640: 72% ━━━━━━━━╸─── 29/40 8.7s/it 4:22<1:35
+[K      13/15         0G      2.172      2.324      2.002         72        640: 75% ━━━━━━━━━─── 30/40 8.6s/it 4:31<1:26
+[K      13/15         0G      2.166      2.319      1.996         68        640: 77% ━━━━━━━━━─── 31/40 8.7s/it 4:39<1:18
+[K      13/15         0G      2.157      2.312      1.997         42        640: 80% ━━━━━━━━━╸── 32/40 8.6s/it 4:48<1:09
+[K      13/15         0G      2.161      2.323      1.998         48        640: 82% ━━━━━━━━━╸── 33/40 8.7s/it 4:57<1:01
+[K      13/15         0G      2.153      2.318      1.994         50        640: 85% ━━━━━━━━━━── 34/40 8.7s/it 5:05<52.2s
+[K      13/15         0G      2.151      2.315      1.993         62        640: 87% ━━━━━━━━━━── 35/40 8.8s/it 5:15<44.0s
+[K      13/15         0G      2.147      2.318      1.994         66        640: 90% ━━━━━━━━━━╸─ 36/40 8.8s/it 5:23<35.2s
+[K      13/15         0G      2.148      2.319      1.996         77        640: 92% ━━━━━━━━━━━─ 37/40 8.8s/it 5:32<26.4s
+[K      13/15         0G       2.15      2.324      1.996         62        640: 95% ━━━━━━━━━━━─ 38/40 8.7s/it 5:41<17.5s
+[K      13/15         0G      2.143      2.319       1.99         10        640: 97% ━━━━━━━━━━━╸ 39/40 3.7s/it 5:42<3.7s
+[K      13/15         0G      2.143      2.319       1.99         10        640: 100% ━━━━━━━━━━━━ 40/40 8.6s/it 5:42
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 15.0s/it 4.5s<1:00
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.2s/it 8.5s<24.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.3s/it 14.3s<14.6s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.2s/it 19.0s<6.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.0s/it 19.8s
+                   all        135        443      0.364      0.332      0.319      0.162
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      14/15         0G      2.481      2.544       2.07         98        640: 0% ──────────── 0/40  8.5s
+[K      14/15         0G      2.265      2.319      1.972         82        640: 2% ──────────── 1/40 27.1s/it 16.6s<17:37
+[K      14/15         0G      2.249      2.284      1.974         48        640: 5% ╸─────────── 2/40 17.1s/it 25.9s<10:51
+[K      14/15         0G      2.206      2.262       1.97         62        640: 7% ╸─────────── 3/40 13.4s/it 34.8s<8:16
+[K      14/15         0G      2.196      2.282       1.99         56        640: 10% ━─────────── 4/40 11.5s/it 43.4s<6:55
+[K      14/15         0G      2.165      2.266      1.982         47        640: 12% ━─────────── 5/40 10.4s/it 52.0s<6:06
+[K      14/15         0G      2.172      2.295      1.973         86        640: 15% ━╸────────── 6/40 9.9s/it 1:01<5:36
+[K      14/15         0G       2.13      2.264      1.952         48        640: 17% ━━────────── 7/40 9.5s/it 1:09<5:13
+[K      14/15         0G      2.122      2.272      1.953         48        640: 20% ━━────────── 8/40 9.5s/it 1:19<5:03
+[K      14/15         0G      2.105      2.261      1.944         67        640: 22% ━━╸───────── 9/40 9.2s/it 1:27<4:45
+[K      14/15         0G       2.12      2.275      1.947         84        640: 25% ━━━───────── 10/40 9.1s/it 1:36<4:32
+[K      14/15         0G      2.117      2.264      1.954         67        640: 27% ━━━───────── 11/40 9.0s/it 1:45<4:21
+[K      14/15         0G      2.093       2.27      1.943         35        640: 30% ━━━╸──────── 12/40 8.7s/it 1:53<4:05
+[K      14/15         0G      2.077       2.27      1.941         34        640: 32% ━━━╸──────── 13/40 8.4s/it 2:01<3:48
+[K      14/15         0G      2.074      2.256      1.945         82        640: 35% ━━━━──────── 14/40 8.4s/it 2:10<3:40
+[K      14/15         0G      2.055      2.253      1.942         34        640: 37% ━━━━──────── 15/40 8.4s/it 2:18<3:31
+[K      14/15         0G      2.045      2.252      1.937         57        640: 40% ━━━━╸─────── 16/40 8.4s/it 2:26<3:22
+[K      14/15         0G      2.053      2.268      1.942         53        640: 42% ━━━━━─────── 17/40 8.5s/it 2:35<3:15
+[K      14/15         0G      2.041      2.265      1.936         37        640: 45% ━━━━━─────── 18/40 8.5s/it 2:43<3:07
+[K      14/15         0G       2.04       2.26      1.937         67        640: 47% ━━━━━╸────── 19/40 8.4s/it 2:52<2:56
+[K      14/15         0G      2.032       2.27      1.928         27        640: 50% ━━━━━━────── 20/40 8.7s/it 3:01<2:53
+[K      14/15         0G      2.048      2.264      1.926         79        640: 52% ━━━━━━────── 21/40 8.8s/it 3:10<2:47
+[K      14/15         0G      2.049      2.271      1.931         34        640: 55% ━━━━━━╸───── 22/40 8.6s/it 3:18<2:35
+[K      14/15         0G      2.044      2.261      1.931         49        640: 57% ━━━━━━╸───── 23/40 8.5s/it 3:27<2:24
+[K      14/15         0G      2.054      2.265      1.932         76        640: 60% ━━━━━━━───── 24/40 8.4s/it 3:35<2:14
+[K      14/15         0G      2.055      2.264      1.933         47        640: 62% ━━━━━━━───── 25/40 8.7s/it 3:44<2:10
+[K      14/15         0G      2.073      2.266      1.936        110        640: 65% ━━━━━━━╸──── 26/40 8.7s/it 3:53<2:01
+[K      14/15         0G       2.07      2.271      1.937         70        640: 67% ━━━━━━━━──── 27/40 8.5s/it 4:01<1:51
+[K      14/15         0G      2.067      2.267       1.94         39        640: 70% ━━━━━━━━──── 28/40 8.7s/it 4:10<1:44
+[K      14/15         0G       2.07      2.265      1.942         72        640: 72% ━━━━━━━━╸─── 29/40 8.6s/it 4:19<1:35
+[K      14/15         0G      2.066      2.263      1.938         45        640: 75% ━━━━━━━━━─── 30/40 8.6s/it 4:27<1:26
+[K      14/15         0G      2.064      2.261      1.941         45        640: 77% ━━━━━━━━━─── 31/40 8.6s/it 4:36<1:17
+[K      14/15         0G      2.058      2.254      1.941         30        640: 80% ━━━━━━━━━╸── 32/40 8.6s/it 4:44<1:08
+[K      14/15         0G      2.062      2.256      1.945         79        640: 82% ━━━━━━━━━╸── 33/40 8.9s/it 4:54<1:02
+[K      14/15         0G      2.072       2.26       1.95         60        640: 85% ━━━━━━━━━━── 34/40 8.6s/it 5:02<51.5s
+[K      14/15         0G      2.071      2.255      1.947         63        640: 87% ━━━━━━━━━━── 35/40 8.5s/it 5:10<42.7s
+[K      14/15         0G       2.07      2.252      1.946         82        640: 90% ━━━━━━━━━━╸─ 36/40 8.6s/it 5:19<34.5s
+[K      14/15         0G      2.068      2.246      1.945         47        640: 92% ━━━━━━━━━━━─ 37/40 8.7s/it 5:28<26.1s
+[K      14/15         0G      2.063      2.244      1.948         30        640: 95% ━━━━━━━━━━━─ 38/40 8.9s/it 5:37<17.7s
+[K      14/15         0G      2.075       2.26      1.963         26        640: 97% ━━━━━━━━━━━╸ 39/40 3.6s/it 5:39<3.6s
+[K      14/15         0G      2.075       2.26      1.963         26        640: 100% ━━━━━━━━━━━━ 40/40 8.5s/it 5:39
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 14.7s/it 4.4s<58.8s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 8.8s/it 8.9s<26.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 7.7s/it 14.9s<15.4s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 6.2s/it 19.2s<6.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 4.0s/it 20.1s
+                   all        135        443      0.374      0.297      0.316      0.164
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K      15/15         0G      1.963      2.182      2.018         48        640: 0% ──────────── 0/40  8.4s
+[K      15/15         0G       2.06      2.256      1.999         69        640: 2% ──────────── 1/40 28.0s/it 16.8s<18:14
+[K      15/15         0G      2.176      2.286      2.011         64        640: 5% ╸─────────── 2/40 15.8s/it 24.6s<10:00
+[K      15/15         0G      2.053      2.215      1.952         34        640: 7% ╸─────────── 3/40 12.1s/it 32.5s<7:29
+[K      15/15         0G      2.021      2.188      1.931         48        640: 10% ━─────────── 4/40 10.7s/it 41.0s<6:26
+[K      15/15         0G      2.017      2.199      1.945         38        640: 12% ━─────────── 5/40 9.8s/it 49.2s<5:44
+[K      15/15         0G      2.001      2.171      1.955         44        640: 15% ━╸────────── 6/40 9.2s/it 57.3s<5:14
+[K      15/15         0G          2      2.181      1.958         39        640: 17% ━━────────── 7/40 8.9s/it 1:06<4:54
+[K      15/15         0G      2.002      2.169      1.959         68        640: 20% ━━────────── 8/40 8.6s/it 1:14<4:36
+[K      15/15         0G      2.027      2.181      1.963         71        640: 22% ━━╸───────── 9/40 8.3s/it 1:21<4:17
+[K      15/15         0G      2.048      2.212      1.979         76        640: 25% ━━━───────── 10/40 8.1s/it 1:29<4:02
+[K      15/15         0G      2.041      2.213      1.978         50        640: 27% ━━━───────── 11/40 8.1s/it 1:37<3:55
+[K      15/15         0G      2.044      2.207      1.978         64        640: 30% ━━━╸──────── 12/40 8.0s/it 1:45<3:45
+[K      15/15         0G       2.06      2.224      1.982         43        640: 32% ━━━╸──────── 13/40 8.0s/it 1:53<3:35
+[K      15/15         0G      2.054      2.221      1.983         39        640: 35% ━━━━──────── 14/40 7.9s/it 2:00<3:24
+[K      15/15         0G       2.06       2.22      1.979         67        640: 37% ━━━━──────── 15/40 7.9s/it 2:08<3:16
+[K      15/15         0G      2.043      2.214      1.966         46        640: 40% ━━━━╸─────── 16/40 8.1s/it 2:17<3:15
+[K      15/15         0G      2.069      2.222      1.967         94        640: 42% ━━━━━─────── 17/40 8.2s/it 2:25<3:08
+[K      15/15         0G      2.086      2.225      1.975         61        640: 45% ━━━━━─────── 18/40 8.0s/it 2:33<2:56
+[K      15/15         0G      2.074       2.22      1.971         44        640: 47% ━━━━━╸────── 19/40 7.9s/it 2:41<2:46
+[K      15/15         0G       2.07      2.213      1.966         48        640: 50% ━━━━━━────── 20/40 7.8s/it 2:48<2:35
+[K      15/15         0G      2.064      2.209       1.96         60        640: 52% ━━━━━━────── 21/40 7.8s/it 2:56<2:29
+[K      15/15         0G      2.076      2.214      1.968         63        640: 55% ━━━━━━╸───── 22/40 8.0s/it 3:04<2:23
+[K      15/15         0G      2.074      2.219      1.967         51        640: 57% ━━━━━━╸───── 23/40 8.0s/it 3:12<2:15
+[K      15/15         0G      2.061      2.206      1.957         48        640: 60% ━━━━━━━───── 24/40 8.0s/it 3:20<2:09
+[K      15/15         0G      2.055      2.196      1.952         59        640: 62% ━━━━━━━───── 25/40 7.9s/it 3:28<1:59
+[K      15/15         0G      2.057      2.192      1.948         75        640: 65% ━━━━━━━╸──── 26/40 7.9s/it 3:36<1:50
+[K      15/15         0G      2.053      2.186      1.945         50        640: 67% ━━━━━━━━──── 27/40 7.8s/it 3:44<1:42
+[K      15/15         0G      2.054      2.184      1.948         76        640: 70% ━━━━━━━━──── 28/40 7.8s/it 3:51<1:33
+[K      15/15         0G      2.061      2.191      1.944         71        640: 72% ━━━━━━━━╸─── 29/40 8.0s/it 4:00<1:28
+[K      15/15         0G       2.06      2.188      1.943         96        640: 75% ━━━━━━━━━─── 30/40 7.9s/it 4:08<1:19
+[K      15/15         0G      2.053       2.19      1.942         61        640: 77% ━━━━━━━━━─── 31/40 7.8s/it 4:15<1:10
+[K      15/15         0G       2.06       2.19      1.946         35        640: 80% ━━━━━━━━━╸── 32/40 7.7s/it 4:22<1:01
+[K      15/15         0G      2.058      2.181      1.941         53        640: 82% ━━━━━━━━━╸── 33/40 7.7s/it 4:30<53.8s
+[K      15/15         0G      2.051       2.17      1.938         46        640: 85% ━━━━━━━━━━── 34/40 7.7s/it 4:38<46.1s
+[K      15/15         0G       2.05      2.169      1.935         96        640: 87% ━━━━━━━━━━── 35/40 7.8s/it 4:46<38.9s
+[K      15/15         0G      2.059      2.173      1.938        113        640: 90% ━━━━━━━━━━╸─ 36/40 7.8s/it 4:54<31.3s
+[K      15/15         0G      2.061      2.168      1.937         55        640: 92% ━━━━━━━━━━━─ 37/40 7.9s/it 5:02<23.6s
+[K      15/15         0G      2.069      2.174      1.941         49        640: 95% ━━━━━━━━━━━─ 38/40 7.9s/it 5:10<15.9s
+[K      15/15         0G      2.068      2.184      1.941         24        640: 97% ━━━━━━━━━━━╸ 39/40 3.2s/it 5:11<3.2s
+[K      15/15         0G      2.068      2.184      1.941         24        640: 100% ━━━━━━━━━━━━ 40/40 7.8s/it 5:11
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 13.2s/it 4.0s<52.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 7.3s/it 7.5s<21.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 6.7s/it 13.2s<13.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 5.5s/it 17.1s<5.5s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 3.6s/it 17.9s
+                   all        135        443      0.355      0.332      0.334      0.175
+
+15 epochs completed in 1.470 hours.
+Optimizer stripped from /home/usuario/trabajo/.cache/karaagro/corridas/yolo/yolov8n_s42/weights/last.pt, 6.5MB
+Optimizer stripped from /home/usuario/trabajo/.cache/karaagro/corridas/yolo/yolov8n_s42/weights/best.pt, 6.5MB
+
+Validating /home/usuario/trabajo/.cache/karaagro/corridas/yolo/yolov8n_s42/weights/best.pt...
+Ultralytics 8.4.231 🚀 Python-3.13.18 torch-2.15.0+cu132 CPU (Intel Xeon Processor @ 2.10GHz)
+Model summary (fused): 73 layers, 3,132,950 parameters, 0 gradients, 8.6 GFLOPs
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 20% ━━────────── 1/5 11.3s/it 3.4s<45.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 40% ━━━━╸─────── 2/5 6.0s/it 6.2s<17.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 60% ━━━━━━━───── 3/5 5.4s/it 10.6s<10.7s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 80% ━━━━━━━━━╸── 4/5 4.3s/it 13.5s<4.3s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 5/5 2.8s/it 14.2s
+                   all        135        443      0.356      0.332      0.334      0.175
+        dano_cogollero         47        375      0.257       0.12      0.114     0.0341
+             otro_dano         37         68      0.455      0.544      0.554      0.316
+Speed: 1.2ms preprocess, 99.1ms inference, 0.0ms loss, 3.9ms postprocess per image
+{"segundos": 5371.1}
+
+--- stderr

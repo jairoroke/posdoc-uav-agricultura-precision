@@ -1,0 +1,14 @@
+{
+ "resnet18": {
+  "s_primera_epoca_s42": 103.0,
+  "tres_semillas": false
+ },
+ "mobilenet_v3_small": {
+  "s_primera_epoca_s42": 30.3,
+  "tres_semillas": true
+ },
+ "efficientnet_b0": {
+  "s_primera_epoca_s42": 109.0,
+  "tres_semillas": false
+ }
+}

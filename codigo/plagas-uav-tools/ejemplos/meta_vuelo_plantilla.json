@@ -1,0 +1,9 @@
+{
+  "clima": "[[COMPLETAR: cielo (despejado, parcialmente nublado, nublado), viento aproximado y fuente del dato]]",
+  "piloto": "[[COMPLETAR: nombre del piloto y número de registro ante la AFAC si aplica]]",
+  "dron": "[[COMPLETAR: modelo de dron y de cámara]]",
+  "altura_agl_plan_m": null,
+  "traslape": {"frontal_pct": null, "lateral_pct": null},
+  "velocidad": {"m_s": null},
+  "notas": "[[COMPLETAR: incidencias, hora de inicio y fin, estado del cultivo]]"
+}

@@ -1,0 +1,26 @@
+{
+ "archivo": "maize_streak_03.rar",
+ "etiqueta": "msv03",
+ "semilla": 42,
+ "n_pedido": 300,
+ "imagenes": 863,
+ "xml": 863,
+ "pares": 863,
+ "pares_con_cajas": 856,
+ "xml_sin_cajas": 7,
+ "xml_con_error": 0,
+ "imagenes_sin_xml": 0,
+ "xml_sin_imagen": 0,
+ "extension_repetida": [],
+ "en_muestra": 300,
+ "pares_incompletos_en_muestra": [],
+ "cajas_por_etiqueta_archivo": {
+  "maize-streak-disease": 1700
+ },
+ "cajas_por_etiqueta_muestra": {
+  "maize-streak-disease": 592
+ },
+ "zips": 2,
+ "segundos_inventario": 0.7,
+ "segundos_copia": 17.5
+}

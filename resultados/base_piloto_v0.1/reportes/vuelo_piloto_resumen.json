@@ -1,0 +1,126 @@
+{
+ "fecha_documento": "08/12/2026",
+ "umbral_calibrado": 400,
+ "hueco_nitidez": [
+  351.29,
+  500.61
+ ],
+ "vuelos": {
+  "V01": {
+   "inicio_local": "14:58:31",
+   "fin_local": "15:03:51",
+   "duracion_s": 320.0,
+   "intervalo_s": 2.0,
+   "n_jpg": 160,
+   "n_raw": 160,
+   "n_gps": 160,
+   "ext_eo_m": 57.6690586753638,
+   "ext_ns_m": 37.791981719934,
+   "alt_ini": 1891.55,
+   "alt_centro": 1898.4,
+   "alt_fin": 1892.9,
+   "h_sobre_ini": 6.850000000000136,
+   "h_sobre_fin": 5.5,
+   "alt_post": null,
+   "dist_post_m": null
+  },
+  "V02": {
+   "inicio_local": "15:15:53",
+   "fin_local": "15:24:24",
+   "duracion_s": 511.0,
+   "intervalo_s": 2.0,
+   "n_jpg": 254,
+   "n_raw": 254,
+   "n_gps": 254,
+   "ext_eo_m": 52.580456179239505,
+   "ext_ns_m": 38.01976415992459,
+   "alt_ini": 1893.3,
+   "alt_centro": 1901.8,
+   "alt_fin": 1886.9,
+   "h_sobre_ini": 8.5,
+   "h_sobre_fin": 14.899999999999864,
+   "alt_post": 1881.2,
+   "dist_post_m": 13.331639373822838
+  }
+ },
+ "calidad": {
+  "V01": {
+   "n": 160,
+   "nit_mediana": 1670.7350000000001,
+   "u100": {
+    "con_bandera": 17,
+    "borrosas": 17,
+    "subexpuestas": 9,
+    "sobreexpuestas": 0
+   },
+   "u400": {
+    "con_bandera": 33,
+    "borrosas": 33,
+    "subexpuestas": 9,
+    "sobreexpuestas": 0
+   },
+   "nit_primeros30": 166.115,
+   "nit_centro": 1882.57
+  },
+  "V02": {
+   "n": 254,
+   "nit_mediana": 204.61,
+   "u100": {
+    "con_bandera": 17,
+    "borrosas": 4,
+    "subexpuestas": 13,
+    "sobreexpuestas": 0
+   },
+   "u400": {
+    "con_bandera": 147,
+    "borrosas": 147,
+    "subexpuestas": 13,
+    "sobreexpuestas": 0
+   },
+   "nit_primeros30": 1335.61,
+   "nit_centro": 202.85500000000002
+  }
+ },
+ "curacion": {
+  "V01": {
+   "entrada": 160,
+   "excl_calidad": 33,
+   "excl_dup": 2,
+   "incluidas": 125,
+   "train": 87,
+   "val": 19,
+   "test": 19
+  },
+  "V02": {
+   "entrada": 254,
+   "excl_calidad": 147,
+   "excl_dup": 14,
+   "incluidas": 93,
+   "train": 65,
+   "val": 14,
+   "test": 14
+  }
+ },
+ "desenfoque_V02": {
+  "hora_local": "15:19:49",
+  "n_antes": 102,
+  "n_despues": 137,
+  "nit_antes": 850.685,
+  "nit_despues": 169.02,
+  "alt_antes": 1901.55,
+  "alt_despues": 1900.9,
+  "brillo_antes": 63.695,
+  "brillo_despues": 74.31
+ },
+ "manifiesto": {
+  "ok": 414,
+  "modificados": 0,
+  "faltantes": 0,
+  "total": 414
+ },
+ "otras": {
+  "rgb_pruebas": 17,
+  "rgn_pruebas": 4,
+  "rgn_post": 11
+ }
+}

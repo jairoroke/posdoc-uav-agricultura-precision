@@ -1,0 +1,14 @@
+python3 /home/usuario/codigo_puv/src/plagas-uav-tools/curar_dataset.py --imagenes /home/usuario/trabajo/.cache/karaagro/prep/imagenes --etiquetas /home/usuario/trabajo/.cache/karaagro/prep/etiquetas_ka --clases /home/usuario/trabajo/.cache/karaagro/prep/clases_ka.txt --salida /home/usuario/trabajo/.cache/karaagro/curados --version ka-v0.1 --split 70 15 15 --semilla 42 --hamming 6 --umbral-nitidez 0 --fusionar 0,1:0=dano_cogollero 2:1=otro_dano --enlaces --forzar
+
+--- stdout
+Dataset ka-v0.1: 897 de 900 imágenes incluidas (train 627, val 135, test 135). Salida en /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1
+
+--- stderr
+Calidad de 900 imágenes...
+Casi-duplicados (pHash)...
+AVISO: 897 imagen(es) sin grupo reconocible: cada una se trató como su propio grupo.
+
+==============================================================================
+ADVERTENCIA IMPORTANTE: solo hay 0 grupo(s) (vuelo/parcela) reconocibles entre las imágenes incluidas: se dividió POR IMAGEN. Imágenes del mismo vuelo pueden quedar en train y en test (fuga de información): las métricas de validación y prueba pueden ser optimistas.
+==============================================================================
+

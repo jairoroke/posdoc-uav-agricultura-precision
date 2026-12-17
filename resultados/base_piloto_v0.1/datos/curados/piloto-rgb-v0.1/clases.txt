@@ -1,0 +1,4 @@
+dano_cogollero_leve
+dano_cogollero_moderado
+dano_cogollero_severo
+otro_dano

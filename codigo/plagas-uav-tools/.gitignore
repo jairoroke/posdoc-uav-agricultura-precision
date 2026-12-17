@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Datos y resultados (no se versionan)
+datos/
+respaldos/
+salidas/
+resultados/
+runs/
+
+# Pesos de modelos
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Sistema
+.DS_Store
+._*
+Thumbs.db

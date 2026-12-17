@@ -1,0 +1,17 @@
+# Dependencias de ejecución.
+# Versiones con las que se probó el paquete (contenedor de desarrollo, septiembre de 2026):
+# numpy 2.4.4, opencv 4.13.0, Pillow 12.2.0, ImageHash 4.3.2, scipy 1.17.1,
+# matplotlib 3.10.9, torch 2.14.0, torchvision 0.29.0, pytest 9.1.1.
+numpy
+opencv-python-headless
+Pillow
+ImageHash
+scipy>=1.4            # linear_sum_assignment(maximize=True)
+matplotlib
+torch                 # En Jetson: usar la rueda de NVIDIA para su JetPack, no la de PyPI
+torchvision>=0.13     # constructores con weights=None y enumeraciones *_Weights
+
+# Solo para las pruebas automáticas
+pytest>=7.0           # opción pythonpath de pytest.ini
+PyYAML
+scikit-learn          # verificación independiente de kappa y F1

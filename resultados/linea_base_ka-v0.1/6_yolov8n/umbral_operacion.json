@@ -1,0 +1,4 @@
+{
+ "conf_operacion": 0.05,
+ "criterio": "máximo F1 de dano_cogollero en validación (IoU 0.5), barrido 0.05-0.95 paso 0.05"
+}

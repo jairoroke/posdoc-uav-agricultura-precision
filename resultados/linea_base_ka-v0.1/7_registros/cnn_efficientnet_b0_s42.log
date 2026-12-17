@@ -1,0 +1,16 @@
+python3 /home/usuario/codigo_puv/src/plagas-uav-tools/entrenar_cnn_base.py --datos /home/usuario/trabajo/.cache/karaagro/teselas/ka-v0.1 --salida /home/usuario/trabajo/.cache/karaagro/corridas/cnn_efficientnet_b0_s42 --modelo efficientnet_b0 --epocas 15 --lote 32 --tam 224 --lr 0.001 --peso-decaimiento 0.01 --paciencia 5 --semilla 42 --split 70 15 15 --grupo-regex ^(.+)_b\d+$ --clases /home/usuario/codigo_puv/src/plagas-uav-tools/clases_teselas.txt --dispositivo cpu --trabajadores 0 --pesos-locales /home/usuario/trabajo/.cache/pesos/efficientnet_b0_ra-3dd342df.pth --nota Línea base con KaraAgro ka-v0.1 (fotos tomadas a mano, no de dron); pesos ImageNet de timm leídos de archivo local
+
+--- stdout
+Prueba: exactitud 0.9467, F1 macro 0.9471 (mejor época 3 de 8). Salida en /home/usuario/trabajo/.cache/karaagro/corridas/cnn_efficientnet_b0_s42
+
+--- stderr
+Época 1/15: pérdida 0.8813/1.1997, F1 macro 0.8831/0.8721 (entrenamiento/validación)
+Época 2/15: pérdida 0.2553/0.3058, F1 macro 0.9340/0.9329 (entrenamiento/validación)
+Época 3/15: pérdida 0.1029/0.1030, F1 macro 0.9705/0.9702 (entrenamiento/validación)
+Época 4/15: pérdida 0.0831/0.2302, F1 macro 0.9756/0.9345 (entrenamiento/validación)
+Época 5/15: pérdida 0.0468/0.1479, F1 macro 0.9833/0.9556 (entrenamiento/validación)
+Época 6/15: pérdida 0.0339/0.1369, F1 macro 0.9880/0.9569 (entrenamiento/validación)
+Época 7/15: pérdida 0.0307/0.1751, F1 macro 0.9929/0.9507 (entrenamiento/validación)
+Época 8/15: pérdida 0.0156/0.2885, F1 macro 0.9941/0.9366 (entrenamiento/validación)
+Detención temprana: 5 épocas sin mejorar el F1 macro de validación
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.

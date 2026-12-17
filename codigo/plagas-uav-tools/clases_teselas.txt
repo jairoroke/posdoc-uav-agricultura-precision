@@ -1,0 +1,3 @@
+sano
+dano_cogollero
+otro_dano

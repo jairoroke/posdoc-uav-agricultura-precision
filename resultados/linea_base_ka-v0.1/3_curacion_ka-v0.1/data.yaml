@@ -1,0 +1,10 @@
+# Generado por curar_dataset.py 0.1.0 el 2026-12-09T14:41:15
+# Si mueve la carpeta, actualice 'path'.
+path: "/home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1"
+train: images/train
+val: images/val
+test: images/test
+nc: 2
+names:
+  0: "dano_cogollero"
+  1: "otro_dano"

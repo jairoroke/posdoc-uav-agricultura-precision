@@ -11,6 +11,11 @@ Posdoctorante: Dr. Jairo Olguín Roque. Asesor: Dr. Carlos Couder Castañeda.
 | `informe/` | Informe de Avance 2026 (plantilla de la convocatoria), en Word y PDF, 4 págs. |
 | `evidencia/` | Evidencia completa del informe (A1, A2, A3, A5, A6, A8, A9 y A10), en Word y PDF, 48 págs. |
 | `scripts/` | Scripts de Python que se usaron para dar formato a la evidencia: Arial 9, texto justificado, figuras, ecuaciones, diagramas y saltos de página |
+| `docs/INSTALACION_Y_PROCESO.md` | Instalación del entorno y pasos para obtener cada resultado |
+| `codigo/plagas-uav-tools/` | Herramientas propias para organizar, revisar la calidad, curar, evaluar y entrenar (con sus pruebas) |
+| `resultados/base_piloto_v0.1/` | Manifiestos, metadatos, calidad y curación del vuelo piloto |
+| `resultados/linea_base_ka-v0.1/` | Registros, métricas y guiones de la línea base con KaraAgro |
+| `capturas/` | Capturas de Gazebo (A1), figuras de las actividades y fotos del dron instrumentado |
 
 ## Índice de la evidencia
 

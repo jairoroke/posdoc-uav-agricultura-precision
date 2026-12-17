@@ -1,0 +1,31 @@
+{
+ "archivo": "healthy_06.rar",
+ "etiqueta": "healthy06",
+ "semilla": 42,
+ "n_pedido": 300,
+ "imagenes": 384,
+ "xml": 384,
+ "pares": 384,
+ "pares_con_cajas": 384,
+ "xml_sin_cajas": 0,
+ "xml_con_error": 0,
+ "imagenes_sin_xml": 0,
+ "xml_sin_imagen": 0,
+ "extension_repetida": [],
+ "en_muestra": 300,
+ "pares_incompletos_en_muestra": [],
+ "cajas_por_etiqueta_archivo": {
+  "fall-armyworm-larva": 1,
+  "fall-armyworm-larval-damage": 26,
+  "healthy-maize": 1177,
+  "maize-streak-disease": 39
+ },
+ "cajas_por_etiqueta_muestra": {
+  "fall-armyworm-larval-damage": 23,
+  "healthy-maize": 922,
+  "maize-streak-disease": 31
+ },
+ "zips": 4,
+ "segundos_inventario": 0.2,
+ "segundos_copia": 32.0
+}

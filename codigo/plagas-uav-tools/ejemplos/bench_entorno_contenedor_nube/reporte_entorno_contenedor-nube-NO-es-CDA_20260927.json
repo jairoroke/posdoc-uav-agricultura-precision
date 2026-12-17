@@ -1,0 +1,297 @@
+{
+  "herramienta": "bench_entorno.py",
+  "version": "0.1.0",
+  "fecha_hora": "2026-09-27T14:31:10",
+  "equipo": "contenedor-nube-NO-es-CDA",
+  "nota": "EJEMPLO GENERADO EN UN CONTENEDOR DE NUBE (entorno de desarrollo de la herramienta, 27-sep-2026). NO corresponde a la estación de trabajo del CDA-IPN ni a la Jetson Orin NX: estas cifras no deben usarse en el informe A1; solo muestran el formato del reporte.",
+  "argumentos": {
+    "salida": "ejemplos/bench_entorno_contenedor_nube",
+    "equipo": "contenedor-nube-NO-es-CDA",
+    "rapido": true,
+    "omitir": [],
+    "mb_disco": null,
+    "dir_disco": null,
+    "nota": "EJEMPLO GENERADO EN UN CONTENEDOR DE NUBE (entorno de desarrollo de la herramienta, 27-sep-2026). NO corresponde a la estación de trabajo del CDA-IPN ni a la Jetson Orin NX: estas cifras no deben usarse en el informe A1; solo muestran el formato del reporte."
+  },
+  "inventario": {
+    "hostname": {
+      "disponible": true,
+      "valor": "vm",
+      "detalle": ""
+    },
+    "sistema_operativo": {
+      "disponible": true,
+      "valor": {
+        "sistema": "Ubuntu 24.04.4 LTS",
+        "kernel": "6.18.44-fc-v37",
+        "arquitectura": "x86_64"
+      },
+      "detalle": ""
+    },
+    "cpu": {
+      "disponible": true,
+      "valor": {
+        "modelo": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+        "nucleos_logicos": 2,
+        "nucleos_utilizables": 2,
+        "nucleos_fisicos": 2
+      },
+      "detalle": ""
+    },
+    "ram": {
+      "disponible": true,
+      "valor": {
+        "total_gib": 7.843845367431641,
+        "disponible_gib": 7.175006866455078
+      },
+      "detalle": ""
+    },
+    "disco": {
+      "disponible": true,
+      "valor": {
+        "ruta": "/home/usuario/posdoc2026/codigo/plagas-uav-tools/ejemplos/bench_entorno_contenedor_nube",
+        "total_gib": 251.9722785949707,
+        "libre_gib": 21.127487182617188,
+        "sistema_archivos": "ext4"
+      },
+      "detalle": ""
+    },
+    "python": {
+      "disponible": true,
+      "valor": {
+        "version": "3.11.15",
+        "ejecutable": "/usr/bin/python3"
+      },
+      "detalle": ""
+    },
+    "numpy": {
+      "disponible": true,
+      "valor": {
+        "version": "2.4.4",
+        "blas": "scipy-openblas 0.3.31.188.0"
+      },
+      "detalle": ""
+    },
+    "torch": {
+      "disponible": true,
+      "valor": {
+        "version": "2.14.0+cu130",
+        "cuda_compilado": "13.0",
+        "cudnn": "9.24.0 (92400)",
+        "cuda_disponible": false,
+        "hilos_cpu": 2
+      },
+      "detalle": ""
+    },
+    "torchvision": {
+      "disponible": true,
+      "valor": {
+        "version": "0.29.0+cu130"
+      },
+      "detalle": ""
+    },
+    "gpu_nvidia_smi": {
+      "disponible": false,
+      "valor": null,
+      "detalle": "'nvidia-smi' no está en PATH"
+    },
+    "tensorrt": {
+      "disponible": false,
+      "valor": null,
+      "detalle": "ModuleNotFoundError: No module named 'tensorrt'"
+    },
+    "onnxruntime": {
+      "disponible": true,
+      "valor": {
+        "version": "1.25.0",
+        "proveedores": [
+          "AzureExecutionProvider",
+          "CPUExecutionProvider"
+        ]
+      },
+      "detalle": ""
+    },
+    "opencv": {
+      "disponible": true,
+      "valor": {
+        "version": "4.13.0",
+        "compilado_con_cuda": "NO",
+        "dispositivos_cuda": 0,
+        "cuda_utilizable": false
+      },
+      "detalle": ""
+    },
+    "jetson": {
+      "disponible": false,
+      "valor": {
+        "nv_tegra_release": "no disponible",
+        "device_tree_model": "no disponible",
+        "jetson_release": "no disponible: 'jetson_release' no está en PATH",
+        "nvpmodel": "no disponible: 'nvpmodel' no está en PATH"
+      },
+      "detalle": "no se detectó Jetson"
+    },
+    "ros2": {
+      "disponible": false,
+      "valor": {
+        "ROS_DISTRO": "no disponible",
+        "ros2_en_PATH": "no disponible",
+        "distribuciones_en_opt_ros": "no disponible"
+      },
+      "detalle": "ROS_DISTRO vacío y ros2 no está en PATH"
+    },
+    "gazebo": {
+      "disponible": false,
+      "valor": null,
+      "detalle": "gz no respondió: 'gz' no está en PATH"
+    },
+    "mavros": {
+      "disponible": false,
+      "valor": null,
+      "detalle": "'ros2' no está en PATH"
+    },
+    "px4": {
+      "disponible": false,
+      "valor": {
+        "variables_PX4": "no disponible",
+        "px4_en_PATH": "no disponible",
+        "rutas_encontradas": "no disponible"
+      },
+      "detalle": "sin variables PX4*, binario px4 ni carpeta ~/PX4-Autopilot"
+    },
+    "zed_sdk": {
+      "disponible": false,
+      "valor": null,
+      "detalle": "/usr/local/zed no existe"
+    }
+  },
+  "benchmarks": {
+    "modo": "rapido",
+    "numpy_matmul": {
+      "ok": true,
+      "resultados": [
+        {
+          "n": 1024,
+          "repeticiones": 3,
+          "mediana_s": 0.020140203000210022,
+          "gflops": 106.62671314572182
+        },
+        {
+          "n": 2048,
+          "repeticiones": 3,
+          "mediana_s": 0.11255621500004054,
+          "gflops": 152.63367894872633
+        }
+      ],
+      "segundos": 0.7234423030004109
+    },
+    "torch_gpu_matmul": {
+      "ok": false,
+      "motivo": "PyTorch sin CUDA"
+    },
+    "cnn": {
+      "ok": true,
+      "resultados": [
+        {
+          "modelo": "resnet18",
+          "dispositivo": "cpu",
+          "lote": 1,
+          "resolucion": 224,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 71.53869299986582,
+          "img_s": 13.97844939663457,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        },
+        {
+          "modelo": "resnet18",
+          "dispositivo": "cpu",
+          "lote": 8,
+          "resolucion": 224,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 248.53109350010527,
+          "img_s": 32.18913129675105,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        },
+        {
+          "modelo": "resnet18",
+          "dispositivo": "cpu",
+          "lote": 1,
+          "resolucion": 640,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 263.3557804999782,
+          "img_s": 3.79714467668608,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        },
+        {
+          "modelo": "mobilenet_v3_small",
+          "dispositivo": "cpu",
+          "lote": 1,
+          "resolucion": 224,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 16.28696500006299,
+          "img_s": 61.398793452072404,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        },
+        {
+          "modelo": "mobilenet_v3_small",
+          "dispositivo": "cpu",
+          "lote": 8,
+          "resolucion": 224,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 45.29095550014972,
+          "img_s": 176.63570820389413,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        },
+        {
+          "modelo": "mobilenet_v3_small",
+          "dispositivo": "cpu",
+          "lote": 1,
+          "resolucion": 640,
+          "calentamiento": 2,
+          "repeticiones": 10,
+          "mediana_ms": 52.491438500055665,
+          "img_s": 19.0507257673828,
+          "hilos_cpu": 2,
+          "pesos": "aleatorios (weights=None)"
+        }
+      ]
+    },
+    "disco": {
+      "ok": true,
+      "resultados": {
+        "directorio": "/home/usuario/posdoc2026/codigo/plagas-uav-tools/ejemplos/bench_entorno_contenedor_nube",
+        "sistema_archivos": "ext4",
+        "tam_mib": 64.0,
+        "repeticiones": 1,
+        "escritura_mib_s": 698.9906367665291,
+        "lectura_mib_s": 2018.8485377730976,
+        "cache_descartada": true
+      },
+      "segundos": 0.14171027600013986
+    }
+  },
+  "pendientes": [
+    "No se detectó GPU NVIDIA (nvidia-smi no disponible y PyTorch sin CUDA).",
+    "PyTorch instalado sin acceso a CUDA (torch.cuda.is_available() = False).",
+    "TensorRT no encontrado (falló import tensorrt).",
+    "onnxruntime sin proveedor CUDA ni TensorRT (proveedores: AzureExecutionProvider, CPUExecutionProvider).",
+    "OpenCV sin CUDA utilizable (compilado sin CUDA o sin dispositivos).",
+    "No se detectó Jetson: si este equipo no es la Jetson Orin NX, ejecutar también ahí para completar A1.",
+    "ROS 2 no encontrado (ROS_DISTRO vacío y ros2 no está en PATH).",
+    "Gazebo no encontrado (gz no respondió: 'gz' no está en PATH).",
+    "MAVROS no encontrado ('ros2' no está en PATH).",
+    "PX4 no encontrado (sin variables PX4*, binario px4 ni carpeta ~/PX4-Autopilot).",
+    "ZED SDK no encontrado (/usr/local/zed no existe)."
+  ],
+  "resumen": "El 2026-09-27 se ejecutó bench_entorno.py (versión 0.1.0) en el equipo «contenedor-nube-NO-es-CDA» (hostname vm; Ubuntu 24.04.4 LTS; kernel 6.18.44-fc-v37; arquitectura x86_64). CPU: Intel(R) Xeon(R) Processor @ 2.80GHz, 2 núcleos lógicos (2 utilizables por el proceso); RAM total 7.8 GiB; espacio libre en disco 21.1 GiB. No se detectó GPU con nvidia-smi. Software: Python 3.11.15, NumPy 2.4.4, PyTorch 2.14.0+cu130 (CUDA de compilación: 13.0; cuDNN: 9.24.0 (92400); CUDA disponible: no), torchvision 0.29.0+cu130, OpenCV 4.13.0. Multiplicación de matrices float32 con NumPy: 106.6 GFLOPS con n=1024 y 152.6 GFLOPS con n=2048 (medianas de 3 repeticiones). Inferencia en CPU con pesos aleatorios (la latencia no depende del valor de los pesos), medianas: ResNet-18: 71.5 ms por lote (14.0 img/s) con lote 1 a 224×224, 248.5 ms por lote (32.2 img/s) con lote 8 a 224×224, 263.4 ms por lote (3.8 img/s) con lote 1 a 640×640; MobileNetV3-Small: 16.3 ms por lote (61.4 img/s) con lote 1 a 224×224, 45.3 ms por lote (176.6 img/s) con lote 8 a 224×224, 52.5 ms por lote (19.1 img/s) con lote 1 a 640×640. Disco (64 MiB en /home/usuario/posdoc2026/codigo/plagas-uav-tools/ejemplos/bench_entorno_contenedor_nube, sistema de archivos ext4): escritura secuencial 699.0 MiB/s y lectura 2018.8 MiB/s. No se detectaron en este equipo: TensorRT, ROS 2, Gazebo, MAVROS, PX4, ZED SDK. El equipo no es una Jetson. (Nota del reporte: EJEMPLO GENERADO EN UN CONTENEDOR DE NUBE (entorno de desarrollo de la herramienta, 27-sep-2026). NO corresponde a la estación de trabajo del CDA-IPN ni a la Jetson Orin NX: estas cifras no deben usarse en el informe A1; solo muestran el formato del reporte.)"
+}

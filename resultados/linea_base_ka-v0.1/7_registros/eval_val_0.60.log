@@ -1,0 +1,6 @@
+python3 /home/usuario/codigo_puv/src/plagas-uav-tools/evaluar_detector.py --gt /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/labels/val --pred /home/usuario/trabajo/.cache/karaagro/corridas/yolo/pred_val/labels --clases /home/usuario/trabajo/.cache/karaagro/curados/ka-v0.1/clases.txt --conf 0.60 --salida /home/usuario/trabajo/.cache/karaagro/corridas/yolo/eval_val/conf_0.60
+
+--- stdout
+mAP@0.5 = 0.3544; mAP@[.5:.95] = 0.1831; F1 macro = 0.2249. Salida: /home/usuario/trabajo/.cache/karaagro/corridas/yolo/eval_val/conf_0.60
+
+--- stderr

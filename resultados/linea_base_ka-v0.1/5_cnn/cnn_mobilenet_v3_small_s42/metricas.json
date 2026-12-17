@@ -1,0 +1,107 @@
+{
+  "herramienta": "entrenar_cnn_base.py",
+  "version": "0.1.0",
+  "fecha": "2026-12-09T14:52:13",
+  "nota": "Línea base con KaraAgro ka-v0.1 (fotos tomadas a mano, no de dron); pesos ImageNet de timm leídos de archivo local",
+  "datos": {
+    "raiz": "/home/usuario/trabajo/.cache/karaagro/teselas/ka-v0.1",
+    "modo": "división por grupos (721 grupos, --grupo-regex) con semilla 42",
+    "clases": [
+      "sano",
+      "dano_cogollero",
+      "otro_dano"
+    ],
+    "conteos": {
+      "train": {
+        "sano": 377,
+        "dano_cogollero": 386,
+        "otro_dano": 287
+      },
+      "val": {
+        "sano": 51,
+        "dano_cogollero": 58,
+        "otro_dano": 116
+      },
+      "test": {
+        "sano": 72,
+        "dano_cogollero": 56,
+        "otro_dano": 97
+      }
+    },
+    "advertencias": []
+  },
+  "modelo": {
+    "nombre": "mobilenet_v3_small",
+    "preentrenado": false,
+    "pesos_locales": "mobilenetv3_small_100_lamb-266a294c.pth",
+    "biblioteca": "timm",
+    "tam": 224,
+    "parametros": 1520931
+  },
+  "entrenamiento": {
+    "epocas_solicitadas": 15,
+    "epocas_ejecutadas": 15,
+    "mejor_epoca": 14,
+    "f1_macro_val_mejor": 0.935125015780626,
+    "detenido_temprano": false,
+    "paciencia": 5,
+    "lote": 32,
+    "lr": 0.001,
+    "peso_decaimiento": 0.01,
+    "semilla": 42,
+    "dispositivo": "cpu",
+    "pesos_clase": [
+      0.9283819628647215,
+      0.9067357512953368,
+      1.2195121951219512
+    ],
+    "segundos": 465.9332265160001,
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132"
+  },
+  "prueba": {
+    "exactitud": 0.92,
+    "f1_macro": 0.915596741199573,
+    "perdida": 1.3183055098851522,
+    "por_clase": [
+      {
+        "clase": "sano",
+        "precision": 0.9285714285714286,
+        "recall": 0.9027777777777778,
+        "f1": 0.9154929577464788,
+        "soporte": 72
+      },
+      {
+        "clase": "dano_cogollero",
+        "precision": 0.8524590163934426,
+        "recall": 0.9285714285714286,
+        "f1": 0.888888888888889,
+        "soporte": 56
+      },
+      {
+        "clase": "otro_dano",
+        "precision": 0.9574468085106383,
+        "recall": 0.9278350515463918,
+        "f1": 0.9424083769633509,
+        "soporte": 97
+      }
+    ],
+    "matriz_confusion": [
+      [
+        65,
+        4,
+        3
+      ],
+      [
+        3,
+        52,
+        1
+      ],
+      [
+        2,
+        5,
+        90
+      ]
+    ]
+  }
+}

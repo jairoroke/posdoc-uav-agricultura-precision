@@ -1,0 +1,6 @@
+python3 -I /home/usuario/karaagro/scripts/preparar_ka.py --muestra /mnt/user-data/uploads/Downloads/KaraAgro_muestra_ka-v0.1 --salida /home/usuario/trabajo/.cache/karaagro/prep
+
+--- stdout
+{"zips": ["muestra_faw05_1.zip", "muestra_faw05_2.zip", "muestra_healthy06_1.zip", "muestra_healthy06_2.zip", "muestra_healthy06_3.zip", "muestra_healthy06_4.zip", "muestra_msv03_1.zip", "muestra_msv03_2.zip"], "archivos_en_zips": 1800, "pares_en_manifiestos": 900, "imagenes_preparadas": 900, "acciones": {"copia exacta": 623, "rotada según EXIF (el xml está en la orientación de pantalla)": 244, "rotada según EXIF (orientación que no cambia dimensiones; se supone pantalla)": 33}, "excluidas_por_motivo": {}, "cajas_por_categoria": {"fall-armyworm-egg": 49, "fall-armyworm-frass": 993, "fall-armyworm-larva": 207, "fall-armyworm-larval-damage": 1784, "healthy-maize": 922, "maize-streak-disease": 623}, "cajas_detector_por_categoria": {"fall-armyworm-frass": 991, "fall-armyworm-larval-damage": 1781, "maize-streak-disease": 623}, "cajas_recortadas_al_borde": 746, "cajas_degeneradas_descartadas": 6, "imagenes_sin_cajas_detector": 273, "por_archivo": {"faw05": 300, "healthy06": 300, "msv03": 300}}
+
+--- stderr

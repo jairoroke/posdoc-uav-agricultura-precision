@@ -1,0 +1,12 @@
+# Generado por curar_dataset.py 0.1.0 el 2026-12-09T04:20:59
+# Si mueve la carpeta, actualice 'path'.
+path: "/home/usuario/trabajo/.cache/vp_curados/piloto-rgb-v0.1"
+train: images/train
+val: images/val
+test: images/test
+nc: 4
+names:
+  0: "dano_cogollero_leve"
+  1: "dano_cogollero_moderado"
+  2: "dano_cogollero_severo"
+  3: "otro_dano"

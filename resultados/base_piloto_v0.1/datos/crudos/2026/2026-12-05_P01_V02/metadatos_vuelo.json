@@ -1,0 +1,60 @@
+{
+ "herramienta": "organizar_imagenes.py",
+ "version": "0.1.0",
+ "generado": "2026-12-09T04:13:36",
+ "parcela": "P01",
+ "vuelo": "V02",
+ "cultivo": "maiz",
+ "etapa": "cogollo",
+ "fecha_vuelo": "2026-12-05",
+ "fuente_fecha_vuelo": "exif",
+ "modo": "copiar",
+ "origen": "/home/usuario/trabajo/.cache/vp_origen/V02",
+ "carpeta_vuelo": "/home/usuario/trabajo/.cache/vp_org/datos/crudos/2026/2026-12-05_P01_V02",
+ "clima": "tarde calurosa, unos 25 °C (nota de campo del posdoctorante)",
+ "piloto": "misión autónoma; piloto responsable sin registrar",
+ "dron": "Tarot F450 Pro",
+ "altura_agl_plan_m": null,
+ "traslape": {
+  "frontal_pct": null,
+  "lateral_pct": null,
+  "nota": "5gds (así lo escribió; falta confirmar el valor en %)"
+ },
+ "velocidad": {
+  "m_s": 5.0,
+  "fuente": "programada en la misión, dato del posdoctorante (09/12/2026)",
+  "gps_mediana_m_s": 0.1,
+  "gps_max_m_s": 4.4,
+  "nota_gps": "entre fotos consecutivas, con la posición GPS de la cámara cada 2 s"
+ },
+ "notas": "Segundo vuelo piloto, cámara MAPIR Survey3W (rojo, verde e infrarrojo cercano). San Antonio Sabanillas, Cardonal, Hgo. Reloj de la cámara en UTC (hora local = UTC-6).",
+ "otros": {
+  "camara": "MAPIR Survey3W_RGN"
+ },
+ "n_archivos": 254,
+ "n_disparos": 254,
+ "por_extension": {
+  ".jpg": 254
+ },
+ "fuente_fecha_conteo": {
+  "exif": 254
+ },
+ "n_con_gps": 254,
+ "rango_tiempo": {
+  "inicio": "2026-12-05T21:15:53",
+  "fin": "2026-12-05T21:24:24",
+  "duracion_s": 511.0
+ },
+ "caja_gps": {
+  "lat_min": 20.5876,
+  "lat_max": 20.5879,
+  "lon_min": -99.1252,
+  "lon_max": -99.1247
+ },
+ "alt_relativa_m": null,
+ "camaras": [
+  "MAPIR Survey3W_RGN"
+ ],
+ "altura_gps_sobre_despegue_m": null,
+ "actualizado": "2026-12-09: dron, modo, velocidad, traslape anotado y clima dados por el posdoctorante; velocidad GPS medida"
+}

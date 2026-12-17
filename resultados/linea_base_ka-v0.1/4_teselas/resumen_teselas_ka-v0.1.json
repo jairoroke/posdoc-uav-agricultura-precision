@@ -1,0 +1,25 @@
+{
+ "candidatas_por_clase": {
+  "sano": 921,
+  "dano_cogollero": 2749,
+  "otro_dano": 623
+ },
+ "teselas_por_clase": {
+  "sano": 500,
+  "dano_cogollero": 500,
+  "otro_dano": 500
+ },
+ "imagenes_de_origen_por_clase": {
+  "sano": 223,
+  "dano_cogollero": 213,
+  "otro_dano": 293
+ },
+ "cajas_excluidas_por_categoria": {
+  "fall-armyworm-egg": 49,
+  "fall-armyworm-larva": 206
+ },
+ "margen": 0.1,
+ "tam": 224,
+ "max_por_clase": 500,
+ "semilla": 42
+}

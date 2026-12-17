@@ -1,0 +1,32 @@
+{
+ "archivo": "faw_05.rar",
+ "etiqueta": "faw05",
+ "semilla": 42,
+ "n_pedido": 300,
+ "imagenes": 512,
+ "xml": 512,
+ "pares": 512,
+ "pares_con_cajas": 512,
+ "xml_sin_cajas": 0,
+ "xml_con_error": 0,
+ "imagenes_sin_xml": 0,
+ "xml_sin_imagen": 0,
+ "extension_repetida": [],
+ "en_muestra": 300,
+ "pares_incompletos_en_muestra": [],
+ "cajas_por_etiqueta_archivo": {
+  "fall-armyworm-egg": 82,
+  "fall-armyworm-frass": 1809,
+  "fall-armyworm-larva": 369,
+  "fall-armyworm-larval-damage": 3095
+ },
+ "cajas_por_etiqueta_muestra": {
+  "fall-armyworm-egg": 49,
+  "fall-armyworm-frass": 993,
+  "fall-armyworm-larva": 207,
+  "fall-armyworm-larval-damage": 1761
+ },
+ "zips": 2,
+ "segundos_inventario": 0.5,
+ "segundos_copia": 17.1
+}

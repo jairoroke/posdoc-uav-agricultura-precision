@@ -1,0 +1,22 @@
+python3 /home/usuario/codigo_puv/src/plagas-uav-tools/entrenar_cnn_base.py --datos /home/usuario/trabajo/.cache/karaagro/teselas/ka-v0.1 --salida /home/usuario/trabajo/.cache/karaagro/corridas/cnn_mobilenet_v3_small_s42 --modelo mobilenet_v3_small --epocas 15 --lote 32 --tam 224 --lr 0.001 --peso-decaimiento 0.01 --paciencia 5 --semilla 42 --split 70 15 15 --grupo-regex ^(.+)_b\d+$ --clases /home/usuario/codigo_puv/src/plagas-uav-tools/clases_teselas.txt --dispositivo cpu --trabajadores 0 --pesos-locales /home/usuario/trabajo/.cache/pesos/mobilenetv3_small_100_lamb-266a294c.pth --nota Línea base con KaraAgro ka-v0.1 (fotos tomadas a mano, no de dron); pesos ImageNet de timm leídos de archivo local
+
+--- stdout
+Prueba: exactitud 0.9200, F1 macro 0.9156 (mejor época 14 de 15). Salida en /home/usuario/trabajo/.cache/karaagro/corridas/cnn_mobilenet_v3_small_s42
+
+--- stderr
+Época 1/15: pérdida 4.0554/2.0472, F1 macro 0.7301/0.4796 (entrenamiento/validación)
+Época 2/15: pérdida 1.6951/1.6188, F1 macro 0.7146/0.5765 (entrenamiento/validación)
+Época 3/15: pérdida 0.8113/1.1460, F1 macro 0.8098/0.6448 (entrenamiento/validación)
+Época 4/15: pérdida 0.9701/1.0260, F1 macro 0.7980/0.7721 (entrenamiento/validación)
+Época 5/15: pérdida 0.5293/1.5017, F1 macro 0.8539/0.6974 (entrenamiento/validación)
+Época 6/15: pérdida 0.4516/0.4096, F1 macro 0.8729/0.8683 (entrenamiento/validación)
+Época 7/15: pérdida 0.2881/0.5774, F1 macro 0.9021/0.8233 (entrenamiento/validación)
+Época 8/15: pérdida 0.1819/0.7174, F1 macro 0.9360/0.8474 (entrenamiento/validación)
+Época 9/15: pérdida 0.1812/0.2813, F1 macro 0.9376/0.9078 (entrenamiento/validación)
+Época 10/15: pérdida 0.1488/0.2415, F1 macro 0.9489/0.9001 (entrenamiento/validación)
+Época 11/15: pérdida 0.1341/0.2333, F1 macro 0.9593/0.9252 (entrenamiento/validación)
+Época 12/15: pérdida 0.0797/0.1907, F1 macro 0.9682/0.9263 (entrenamiento/validación)
+Época 13/15: pérdida 0.0805/0.2136, F1 macro 0.9732/0.9162 (entrenamiento/validación)
+Época 14/15: pérdida 0.0792/0.2025, F1 macro 0.9717/0.9351 (entrenamiento/validación)
+Época 15/15: pérdida 0.0717/0.2068, F1 macro 0.9761/0.9207 (entrenamiento/validación)
+findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.

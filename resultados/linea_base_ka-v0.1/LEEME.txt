@@ -1,0 +1,21 @@
+Línea base KaraAgro ka-v0.1 (A9 y A10, Estancia Posdoctoral SECIHTI, CDA-IPN)
+
+Registros de la primera línea base con datos públicos: KaraAgro AI Maize Dataset (Harvard Dataverse,
+doi:10.7910/DVN/CXUMDS, CC0 1.0), archivos faw_05, healthy_06 y maize_streak_03. Son fotos tomadas a
+mano, no desde UAV: las cifras validan el flujo de trabajo y no estiman el desempeño con imágenes de dron.
+No incluye imágenes ni pesos de los modelos (por tamaño); las imágenes se obtienen de Dataverse con las
+listas de 1_muestra (rutas internas y SHA-256).
+
+1_muestra       inventario y muestra sorteada de cada archivo (semilla 42), MD5 verificado
+2_preparacion   una fila por imagen (orientación EXIF y acción), anotaciones VOC leídas
+3_curacion      curacion.csv, criterios y etiquetas YOLO de ka-v0.1 (partición por imagen 70/15/15)
+4_teselas       lista de teselas de 224 px con su caja y recorte
+5_cnn           metricas.json, historial, curvas y matriz de cada corrida de CNN
+6_yolov8n       entrenamiento, predicciones (confianza 0.001), barrido de umbral en validación y prueba
+7_registros     salida de consola de cada paso
+8_guiones       guiones propios usados (además de plagas-uav-tools)
+resultados_ka_v0.1.json   cifras usadas en el reporte A9 v1.0 y en el informe v1.6
+
+Trabajo realizado con el apoyo de la SECIHTI: Estancia Posdoctoral para Personas Indígenas en el CDA-IPN
+(solicitud 13678512), proyecto «Desarrollo de un sistema inteligente de detección de plagas mediante UAVs y
+visión artificial».

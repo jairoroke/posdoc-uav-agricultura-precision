@@ -1,0 +1,3 @@
+fall-armyworm-larval-damage
+fall-armyworm-frass
+maize-streak-disease

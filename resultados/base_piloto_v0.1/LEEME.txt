@@ -1,0 +1,6 @@
+Base piloto v0.1 del vuelo del 05/12/2026 (parcela P01): manifiestos SHA-256, metadatos por vuelo, reportes de calidad y de curacion.
+No incluye las imagenes: los originales JPG y RAW estan en Google Drive (carpetas Visible_RGB_Foto y RED_GREEN_NIR).
+Para regenerar las copias organizadas: organizar_imagenes.py --origen <carpeta de la camara> --parcela P01 --vuelo V01|V02 --cultivo maiz --etapa cogollo,
+solo con las fotos del vuelo (V01: 20:58:31-21:03:51 UTC; V02: 21:15:53-21:24:24 UTC). El reloj de las camaras esta en UTC (hora local = UTC-6).
+Umbral de nitidez calibrado: 400 (hueco comun de la distribucion de ambas camaras). Generado con plagas-uav-tools 0.1.0.
+Este trabajo se realizo con el apoyo de la beca de Estancias Posdoctorales por Mexico 2025 de la SECIHTI.
